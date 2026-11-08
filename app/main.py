@@ -24,12 +24,17 @@ async def lifespan(app: FastAPI):
     if conn["status"] == "connected":
         logger.info("MongoDB Atlas connected successfully.")
         init_indexes()
-        # Seed if empty
+        # Seed if empty or if plan schedule needs resync to 14 Nov 2026
         from app.database import get_db
         db = get_db()
+        profile = db.profile.find_one({"_id": "user_profile"})
+        day1 = db.workout_days.find_one({"day_number": 1})
         if db.workout_days.count_documents({}) == 0:
             logger.info("Database empty, running initial seed...")
-            seed_database()
+            seed_database(force_reset=True)
+        elif not profile or profile.get("start_date") != "2026-11-14" or not day1 or day1.get("date_display") != "14 Nov":
+            logger.info("Detected legacy schedule or date mismatch. Reseeding for fresh start on Nov 14...")
+            seed_database(force_reset=True)
     else:
         logger.warning(f"Could not connect to MongoDB Atlas at startup: {conn.get('error')}")
     yield

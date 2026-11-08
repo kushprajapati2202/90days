@@ -302,8 +302,8 @@ def get_profile():
     try:
         db = get_db()
         profile = db.profile.find_one({"_id": "user_profile"}, {"_id": 0})
-        if not profile:
-            seed_database()
+        if not profile or profile.get("start_date") != "2026-11-14":
+            seed_database(force_reset=True)
             profile = db.profile.find_one({"_id": "user_profile"}, {"_id": 0})
         return profile
     except Exception as e:
@@ -465,8 +465,8 @@ def get_days(
 
     try:
         days = list(db.workout_days.find(query, {"_id": 0}).sort("day_number", 1))
-        if not days and not query:
-            seed_database()
+        if (not days or (days and days[0].get("date_display") != "14 Nov")) and not query:
+            seed_database(force_reset=True)
             days = list(db.workout_days.find({}, {"_id": 0}).sort("day_number", 1))
         for d in days:
             enrich_day_exercise_gifs(d)

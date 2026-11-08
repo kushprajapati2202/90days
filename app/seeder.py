@@ -218,7 +218,7 @@ def seed_database(force_reset: bool = False) -> dict:
             "Most strength sets RPE 7–8 (finish with 2–3 good reps left); cardio RPE 5–7 (can speak in short sentences). "
             "Do not chase exhaustion. Stop for chest pain, dizziness, unusual breathlessness or sharp pain."
         ),
-        "start_date": "2026-10-31",
+        "start_date": "2026-11-14",
         "total_days": 90,
         "updated_at": datetime.now(timezone.utc).isoformat()
     }
@@ -384,13 +384,15 @@ def seed_database(force_reset: bool = False) -> dict:
                 updated_count += 1
 
     # Initialize initial weight log
-    if db.weight_logs.count_documents({}) == 0:
+    if force_reset or db.weight_logs.count_documents({}) == 0:
+        if force_reset:
+            db.weight_logs.delete_many({})
         db.weight_logs.insert_one({
             "day_number": 1,
-            "date_display": "31 Oct",
+            "date_display": "14 Nov",
             "weight_kg": 92.5,
             "notes": "Starting baseline weight",
-            "recorded_at": "2026-10-31T08:00:00"
+            "recorded_at": "2026-11-14T08:00:00"
         })
 
     logger.info(f"Seeding finished. Total days: {len(days_data)}, Inserted: {inserted_count}, Updated: {updated_count}")

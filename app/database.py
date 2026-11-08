@@ -3,6 +3,16 @@ from pymongo import MongoClient, ASCENDING
 from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 from app.config import MONGODB_URI, DATABASE_NAME
 
+# Ensure dnspython does not hang on inactive local adapters on Windows
+try:
+    import dns.resolver
+    _resolver = dns.resolver.get_default_resolver()
+    _active_ns = [ns for ns in _resolver.nameservers if not ns.startswith("172.29.") and not ns.startswith("169.254.")]
+    if _active_ns:
+        _resolver.nameservers = _active_ns
+except Exception:
+    pass
+
 logger = logging.getLogger("workout_app")
 
 _client = None
