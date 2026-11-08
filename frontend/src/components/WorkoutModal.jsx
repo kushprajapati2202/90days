@@ -7,7 +7,7 @@ import { sounds } from '../utils/sound';
 import { api } from '../services/api';
 import { calculateDayCalories, calculateSetCalories, calculateExerciseTotalCalories, getExerciseMet } from '../utils/calories';
 import { formatTimeOfDay, formatDuration, formatStopwatch } from '../utils/timeFormat';
-import { getExerciseHistory, getPreviousSet, checkSetProgress } from '../utils/progressiveOverload';
+import { getExerciseHistory, getPreviousSet, checkSetProgress, calculateWorkoutVolume } from '../utils/progressiveOverload';
 import { parseConditioningAndCardio } from '../utils/conditioning';
 import CelebrationModal from './CelebrationModal';
 
@@ -787,7 +787,7 @@ export default function WorkoutModal({
 
                     {sets.map((set, setIdx) => {
                       const prevSet = getPreviousSet(history, setIdx);
-                      const progress = prevSet ? checkSetProgress(set.weight_kg, set.reps, prevSet.weight_kg, prevSet.reps) : null;
+                      const progress = checkSetProgress(set.weight_kg, set.reps, prevSet?.weight_kg, prevSet?.reps, history?.allTimeBest);
                       const weightPlaceholder = prevSet && prevSet.weight_kg ? String(prevSet.weight_kg) : 'kg';
                       const repsPlaceholder = prevSet && prevSet.reps ? String(prevSet.reps) : 'reps';
 
@@ -800,10 +800,23 @@ export default function WorkoutModal({
                         >
                           <div className="col-span-2 flex flex-col justify-center px-1 leading-none min-w-0">
                             <span className="text-zinc-300 font-bold">#{set.set_num || setIdx + 1}</span>
-                            {prevSet && (
-                              <span className="text-[9px] text-zinc-500 font-mono mt-0.5 truncate" title={`Previous: ${prevSet.weight_kg || 0}kg × ${prevSet.reps || 0}`}>
-                                {prevSet.weight_kg ? `${prevSet.weight_kg}k` : `${prevSet.reps}r`}
-                              </span>
+                            {prevSet && (Number(prevSet.weight_kg) > 0 || Number(prevSet.reps) > 0) && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (prevSet.weight_kg !== undefined && prevSet.weight_kg !== null && prevSet.weight_kg !== '') {
+                                    handleSetInputChange(exIdx, setIdx, 'weight_kg', prevSet.weight_kg);
+                                  }
+                                  if (prevSet.reps !== undefined && prevSet.reps !== null && prevSet.reps !== '') {
+                                    handleSetInputChange(exIdx, setIdx, 'reps', prevSet.reps);
+                                  }
+                                }}
+                                className="mt-1 px-1 py-0.5 rounded text-[8px] font-mono font-bold bg-volt/15 text-volt hover:bg-volt/25 border border-volt/30 transition active:scale-95 text-left truncate flex items-center space-x-0.5 shadow-sm"
+                                title="Ghost Reps: Tap to copy previous session numbers"
+                              >
+                                <span>👻</span>
+                                <span>{prevSet.weight_kg ? `${prevSet.weight_kg}k` : `${prevSet.reps}r`}</span>
+                              </button>
                             )}
                           </div>
                           <div className="col-span-4 relative">
@@ -860,8 +873,12 @@ export default function WorkoutModal({
                               <Check className="w-3.5 h-3.5 stroke-[3]" />
                             </button>
                             {progress && (
-                              <span className={`text-[8px] leading-none px-1 py-0.5 rounded font-mono font-black uppercase ${
-                                progress.isPR ? 'bg-amber-400 text-dark-950' : 'bg-white/10 text-zinc-400'
+                              <span className={`text-[8px] leading-tight px-1 py-0.5 rounded font-mono font-black uppercase text-center ${
+                                progress.isAllTimePR
+                                  ? 'bg-amber-400 text-dark-950 shadow-sm shadow-amber-400/50 animate-pulse font-black'
+                                  : progress.isPR
+                                  ? 'bg-amber-400 text-dark-950'
+                                  : 'bg-white/10 text-zinc-400'
                               }`}>
                                 {progress.label}
                               </span>

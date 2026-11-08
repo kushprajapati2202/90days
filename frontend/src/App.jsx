@@ -9,6 +9,7 @@ import WorkoutModal from './components/WorkoutModal';
 import WeightModal from './components/WeightModal';
 import ExerciseGuideModal from './components/ExerciseGuideModal';
 import RestTimer from './components/RestTimer';
+import PWAInstallBanner from './components/PWAInstallBanner';
 import { api } from './services/api';
 import { sounds } from './utils/sound';
 
@@ -387,6 +388,9 @@ export default function App() {
         isOpen={!!selectedExerciseGuide}
         onClose={() => setSelectedExerciseGuide(null)}
       />
+
+      {/* 8. PWA INSTALL BANNER */}
+      <PWAInstallBanner />
     </div>
   );
 }

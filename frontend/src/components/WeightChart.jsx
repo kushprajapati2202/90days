@@ -177,6 +177,30 @@ export default function WeightChart({
     return `${splinePath} L ${last.x} ${bottomY} L ${first.x} ${bottomY} Z`;
   }, [splinePath, points]);
 
+  // 7-Day Moving Average Points & Curve (Water-weight fluctuation filter)
+  const movingAvgPoints = useMemo(() => {
+    if (points.length === 0) return [];
+    const plotH = height - padTop - padBottom;
+    return points.map((p, idx) => {
+      const windowPoints = points.slice(Math.max(0, idx - 6), idx + 1);
+      const sum = windowPoints.reduce((acc, curr) => acc + curr.weight, 0);
+      const avg = Number((sum / windowPoints.length).toFixed(2));
+      const normY = (avg - minW) / Math.max(0.1, maxW - minW);
+      const y = height - padBottom - normY * plotH;
+      return {
+        id: p.id,
+        x: p.x,
+        y,
+        avgWeight: avg,
+        dayNumber: p.dayNumber,
+        dateDisplay: p.dateDisplay,
+      };
+    });
+  }, [points, minW, maxW]);
+
+  const movingAvgPath = useMemo(() => getSmoothSplinePath(movingAvgPoints), [movingAvgPoints]);
+  const latest7DayAvg = movingAvgPoints.length > 0 ? movingAvgPoints[movingAvgPoints.length - 1].avgWeight : latestWeight;
+
   // Linear Regression Trendline
   const trendlinePoints = useMemo(() => {
     if (!showTrend || points.length < 2) return null;
@@ -289,7 +313,7 @@ export default function WeightChart({
             </span>
           </div>
 
-          <div className="flex items-baseline space-x-3">
+          <div className="flex flex-wrap items-baseline gap-2.5">
             <span className="text-2xl sm:text-3xl font-black font-heading text-white tracking-tight">
               {latestWeight.toFixed(2)}
               <span className="text-xs sm:text-sm font-bold text-zinc-400 font-mono ml-1">kg</span>
@@ -302,6 +326,13 @@ export default function WeightChart({
               </span>
             ) : (
               <span className="text-xs text-zinc-400 font-mono">Baseline started</span>
+            )}
+
+            {movingAvgPoints.length > 0 && (
+              <span className="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30 text-xs font-mono font-bold flex items-center space-x-1" title="7-Day Rolling Moving Average (water weight noise filtered)">
+                <span>📉 7-Day Avg:</span>
+                <span>{latest7DayAvg} kg</span>
+              </span>
             )}
           </div>
         </div>
@@ -549,6 +580,20 @@ export default function WeightChart({
             </g>
           )}
 
+          {/* 7-Day Moving Average Smoothed Spline Curve */}
+          {showTrend && movingAvgPath && (
+            <path
+              d={movingAvgPath}
+              fill="none"
+              stroke="#38bdf8"
+              strokeWidth="2.5"
+              strokeDasharray="4 3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.9"
+            />
+          )}
+
           {/* Linear Trendline */}
           {trendlinePoints && (
             <line
@@ -557,9 +602,9 @@ export default function WeightChart({
               x2={trendlinePoints.x2}
               y2={trendlinePoints.y2}
               stroke="#38bdf8"
-              strokeDasharray="3 3"
-              strokeWidth="2"
-              opacity="0.6"
+              strokeDasharray="2 2"
+              strokeWidth="1"
+              opacity="0.3"
             />
           )}
 
@@ -764,15 +809,19 @@ export default function WeightChart({
       </div>
 
       {/* 6. Chart Options & Controls Footer */}
-      <div className="flex flex-wrap items-center justify-between text-xs text-zinc-400 pt-1">
-        <label className="flex items-center space-x-1.5 cursor-pointer text-[11px] font-medium hover:text-white transition">
+      <div className="flex flex-wrap items-center justify-between text-xs text-zinc-400 pt-1 gap-2">
+        <label className="flex items-center space-x-2 cursor-pointer text-[11px] font-medium hover:text-white transition">
           <input
             type="checkbox"
             checked={showTrend}
             onChange={(e) => setShowTrend(e.target.checked)}
             className="accent-sky-400 rounded"
           />
-          <span>Show Trajectory Trendline</span>
+          <span className="flex items-center space-x-1.5">
+            <span className="w-3.5 h-0.5 bg-sky-400 inline-block border-b-2 border-dashed border-sky-400" />
+            <span className="text-sky-300 font-bold">7-Day Moving Average</span>
+            <span className="text-zinc-500 font-mono text-[10px] hidden sm:inline">(Fluctuation Filtered)</span>
+          </span>
         </label>
 
         <span className="text-[10px] text-zinc-400 font-mono">

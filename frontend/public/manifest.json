@@ -1,19 +1,27 @@
 {
-  "name": "90-Day Fat-Loss & Strength Tracker",
-  "short_name": "90Days Gym",
-  "description": "Full-stack 90-day workout plan and weight tracking with MongoDB Atlas",
+  "name": "90DAYS PRO - 90-Day Fat-Loss & Strength Tracker",
+  "short_name": "90Days Pro",
+  "description": "Full-stack 90-day transformation plan, workout logger, and weight tracker",
   "start_url": "/",
+  "id": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#070b14",
-  "theme_color": "#070b14",
+  "background_color": "#09090D",
+  "theme_color": "#09090D",
   "orientation": "portrait",
+  "categories": ["health", "fitness", "lifestyle", "sports"],
   "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "48x48 72x72 96x96 128x128 192x192 256x256 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
     {
       "src": "/favicon.svg",
       "sizes": "192x192 512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ]
 }
-

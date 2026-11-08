@@ -7,7 +7,7 @@ import { sounds } from '../utils/sound';
 import { api } from '../services/api';
 import { calculateDayCalories, calculateSetCalories, calculateExerciseTotalCalories } from '../utils/calories';
 import { formatTimeOfDay, formatDuration, formatStopwatch } from '../utils/timeFormat';
-import { getExerciseHistory, getPreviousSet, checkSetProgress } from '../utils/progressiveOverload';
+import { getExerciseHistory, getPreviousSet, checkSetProgress, calculateWorkoutVolume } from '../utils/progressiveOverload';
 import { parseConditioningAndCardio } from '../utils/conditioning';
 import CelebrationModal from './CelebrationModal';
 
@@ -337,6 +337,7 @@ export default function InteractiveWorkoutSection({
 
   const userWeight = activeDay.actual_weight_kg || stats?.weight_stats?.current_weight_kg || 91.5;
   const cal = calculateDayCalories(activeDay, userWeight);
+  const activeVolume = calculateWorkoutVolume(activeDay);
   const condCardioItems = parseConditioningAndCardio(activeDay);
   const isAllDone = !!activeDay.completed;
   const allExercisesDone = (activeDay.parsed_exercises || []).length > 0 &&
@@ -470,9 +471,17 @@ export default function InteractiveWorkoutSection({
             <TbBarbell className="w-4 h-4 text-volt" />
             <span>Primary Strength Movements</span>
           </div>
-          <span className="text-[10px] font-mono text-zinc-400">
-            {(activeDay.parsed_exercises || []).length} Movements
-          </span>
+          <div className="flex items-center space-x-2">
+            {activeVolume.totalCompletedVolumeKg > 0 && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/15 text-cyan-400 border border-cyan-500/25 flex items-center space-x-1" title="Total completed tonnage lifted">
+                <span>🏋️</span>
+                <span>{activeVolume.totalCompletedVolumeKg.toLocaleString()} kg Volume</span>
+              </span>
+            )}
+            <span className="text-[10px] font-mono text-zinc-400">
+              {(activeDay.parsed_exercises || []).length} Movements
+            </span>
+          </div>
         </div>
 
         {allExercisesDone && (activeDay.completion_percentage || 0) < 100 && (
@@ -550,8 +559,18 @@ export default function InteractiveWorkoutSection({
                         {history && history.topLastSet && (
                           <>
                             <span>•</span>
-                            <span className="text-volt font-bold">
-                              Last: {history.topLastSet.weight_kg ? `${history.topLastSet.weight_kg}kg × ` : ''}{history.topLastSet.reps}r
+                            <span className="text-volt font-bold flex items-center space-x-0.5" title="Previous session performance">
+                              <span>⚡ Last:</span>
+                              <span>{history.topLastSet.weight_kg ? `${history.topLastSet.weight_kg}kg × ` : ''}{history.topLastSet.reps}r</span>
+                            </span>
+                          </>
+                        )}
+                        {history && history.allTimeBest && (
+                          <>
+                            <span>•</span>
+                            <span className="text-amber-400 font-bold flex items-center space-x-0.5" title="All-time personal record for this lift">
+                              <span>🏆 PR:</span>
+                              <span>{history.allTimeBest.weight_kg ? `${history.allTimeBest.weight_kg}kg × ` : ''}{history.allTimeBest.reps}r</span>
                             </span>
                           </>
                         )}
@@ -566,10 +585,11 @@ export default function InteractiveWorkoutSection({
                       <button
                         type="button"
                         onClick={() => handleAutofillPrevious(exIdx, history)}
-                        title="Autofill previous weights/reps"
-                        className="px-2 py-1 rounded-lg text-[10px] font-bold text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/5 transition"
+                        title="Autofill all sets from previous session"
+                        className="px-2 py-1 rounded-lg text-[10px] font-bold text-volt hover:text-white bg-volt/10 hover:bg-volt/20 border border-volt/25 transition active:scale-95 flex items-center space-x-1"
                       >
-                        Autofill
+                        <span>⚡</span>
+                        <span>Copy Last</span>
                       </button>
                     )}
                     <button
@@ -594,7 +614,7 @@ export default function InteractiveWorkoutSection({
 
                     {sets.map((set, setIdx) => {
                       const prevSet = getPreviousSet(history, setIdx);
-                      const progress = checkSetProgress(set.weight_kg, set.reps, prevSet?.weight_kg, prevSet?.reps);
+                      const progress = checkSetProgress(set.weight_kg, set.reps, prevSet?.weight_kg, prevSet?.reps, history?.allTimeBest);
                       const weightPlaceholder = prevSet?.weight_kg ? String(prevSet.weight_kg) : '50';
                       const repsPlaceholder = prevSet?.reps ? String(prevSet.reps) : '10';
 
@@ -605,14 +625,27 @@ export default function InteractiveWorkoutSection({
                             set.completed ? 'bg-emerald-500/10 border border-emerald-500/20' : 'bg-dark-900 border border-white/[0.04]'
                           }`}
                         >
-                          <div className="col-span-2 flex items-center space-x-1">
+                          <div className="col-span-2 flex flex-col justify-center">
                             <span className="w-5 h-5 rounded-md bg-white/5 text-zinc-300 flex items-center justify-center text-[10px] font-mono font-bold">
                               {setIdx + 1}
                             </span>
-                            {prevSet && (
-                              <span className="text-[9px] text-zinc-500 font-mono hidden sm:inline" title="Previous Session">
-                                {prevSet.weight_kg ? `${prevSet.weight_kg}k` : `${prevSet.reps}r`}
-                              </span>
+                            {prevSet && (Number(prevSet.weight_kg) > 0 || Number(prevSet.reps) > 0) && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (prevSet.weight_kg !== undefined && prevSet.weight_kg !== null && prevSet.weight_kg !== '') {
+                                    handleSetInputChange(exIdx, setIdx, 'weight_kg', prevSet.weight_kg);
+                                  }
+                                  if (prevSet.reps !== undefined && prevSet.reps !== null && prevSet.reps !== '') {
+                                    handleSetInputChange(exIdx, setIdx, 'reps', prevSet.reps);
+                                  }
+                                }}
+                                className="mt-1 px-1 py-0.5 rounded text-[8px] font-mono font-bold bg-volt/15 text-volt hover:bg-volt/25 border border-volt/30 transition active:scale-95 text-left truncate flex items-center space-x-0.5 shadow-sm"
+                                title="Ghost Reps: Tap to copy previous session numbers into this set"
+                              >
+                                <span>👻</span>
+                                <span>{prevSet.weight_kg ? `${prevSet.weight_kg}k` : `${prevSet.reps}r`}</span>
+                              </button>
                             )}
                           </div>
 
@@ -670,10 +703,17 @@ export default function InteractiveWorkoutSection({
                               <Check className="w-3.5 h-3.5 stroke-[3]" />
                             </button>
                             {progress && (
-                              <span className={`text-[8px] leading-none px-1 py-0.5 rounded font-mono font-black uppercase ${
-                                progress.isPR ? 'bg-amber-400 text-dark-950' : 'bg-white/10 text-zinc-400'
+                              <span className={`text-[8px] leading-tight px-1 py-0.5 rounded font-mono font-black uppercase text-center ${
+                                progress.isAllTimePR
+                                  ? 'bg-amber-400 text-dark-950 shadow-sm shadow-amber-400/50 animate-pulse font-black'
+                                  : progress.isPR
+                                  ? 'bg-amber-400 text-dark-950'
+                                  : 'bg-white/10 text-zinc-400'
                               }`}>
                                 {progress.label}
+                              </span>
+                            )}
+                          </div>
                               </span>
                             )}
                           </div>

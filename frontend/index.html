@@ -10,6 +10,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <title>90DAYS PRO | Elite Workout & Fat-Loss Tracker</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="mask-icon" href="/favicon.svg" color="#CCFF00" />
     <link rel="manifest" href="/manifest.json" />
 
     <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
@@ -19,6 +21,17 @@
   </head>
   <body class="bg-dark-900 text-slate-100 min-h-screen selection:bg-[#CCFF00] selection:text-black antialiased font-sans">
     <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').then((reg) => {
+            console.log('90Days PWA Service Worker active:', reg.scope);
+          }).catch((err) => {
+            console.warn('90Days SW registration failed:', err);
+          });
+        });
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

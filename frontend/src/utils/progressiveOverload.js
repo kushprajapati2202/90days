@@ -122,15 +122,31 @@ export function getPreviousSet(history, setIndex) {
 }
 
 /**
- * Compare current set against previous performance to detect personal records or overload gains.
+ * Compare current set against previous performance and all-time best to detect personal records or overload gains.
  */
-export function checkSetProgress(currentWeight, currentReps, prevWeight, prevReps) {
+export function checkSetProgress(currentWeight, currentReps, prevWeight, prevReps, allTimeBest = null) {
   const cW = Number(currentWeight) || 0;
   const cR = Number(currentReps) || 0;
   const pW = Number(prevWeight) || 0;
   const pR = Number(prevReps) || 0;
 
   if (cW <= 0 && cR <= 0) return null;
+
+  // Check against all-time personal best first
+  if (allTimeBest) {
+    const atW = Number(allTimeBest.weight_kg) || 0;
+    const atR = Number(allTimeBest.reps) || 0;
+    if (atW > 0 && (cW > atW || (cW === atW && cR > atR))) {
+      const diff = +(cW - atW).toFixed(1);
+      return {
+        isPR: true,
+        isAllTimePR: true,
+        label: diff > 0 ? `+${diff}kg ALL-TIME PR 🏆` : `+${cR - atR}r ALL-TIME PR 🏆`,
+        type: 'all_time_pr',
+      };
+    }
+  }
+
   if (pW <= 0 && pR <= 0) return null;
 
   const weightDiff = +(cW - pW).toFixed(1);
@@ -140,6 +156,7 @@ export function checkSetProgress(currentWeight, currentReps, prevWeight, prevRep
   if (weightDiff > 0 && repsDiff >= 0) {
     return {
       isPR: true,
+      isAllTimePR: false,
       label: `+${weightDiff} kg 🏆`,
       type: 'weight',
     };
@@ -149,6 +166,7 @@ export function checkSetProgress(currentWeight, currentReps, prevWeight, prevRep
   if (weightDiff >= 2.5 && repsDiff >= -2) {
     return {
       isPR: true,
+      isAllTimePR: false,
       label: `+${weightDiff} kg 🔥`,
       type: 'weight',
     };
@@ -158,6 +176,7 @@ export function checkSetProgress(currentWeight, currentReps, prevWeight, prevRep
   if (weightDiff === 0 && repsDiff > 0) {
     return {
       isPR: true,
+      isAllTimePR: false,
       label: `+${repsDiff} rep${repsDiff > 1 ? 's' : ''} ⚡`,
       type: 'reps',
     };
@@ -167,10 +186,45 @@ export function checkSetProgress(currentWeight, currentReps, prevWeight, prevRep
   if (weightDiff === 0 && repsDiff === 0 && cW > 0) {
     return {
       isPR: false,
+      isAllTimePR: false,
       label: 'Matched ✓',
       type: 'matched',
     };
   }
 
   return null;
+}
+
+/**
+ * Calculate total strength workout tonnage / volume in kg.
+ * Computes both completed volume and total projected volume.
+ * @param {Object} day - Day object with parsed_exercises
+ * @returns {Object} { totalCompletedVolumeKg, totalProjectedVolumeKg }
+ */
+export function calculateWorkoutVolume(day) {
+  if (!day || !day.parsed_exercises || !Array.isArray(day.parsed_exercises)) {
+    return { totalCompletedVolumeKg: 0, totalProjectedVolumeKg: 0 };
+  }
+
+  let completedVol = 0;
+  let projectedVol = 0;
+
+  day.parsed_exercises.forEach((ex) => {
+    if (ex.logged_sets && Array.isArray(ex.logged_sets)) {
+      ex.logged_sets.forEach((s) => {
+        const w = Number(s.weight_kg) || 0;
+        const r = Number(s.reps) || 0;
+        const setVol = w * r;
+        projectedVol += setVol;
+        if (s.completed) {
+          completedVol += setVol;
+        }
+      });
+    }
+  });
+
+  return {
+    totalCompletedVolumeKg: Math.round(completedVol),
+    totalProjectedVolumeKg: Math.round(projectedVol),
+  };
 }

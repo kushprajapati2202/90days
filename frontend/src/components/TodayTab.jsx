@@ -3,6 +3,7 @@ import { Play, CheckCircle2, ChevronRight, Sparkles, Clock, Sun, Moon, Calendar 
 import { TbBarbell } from 'react-icons/tb';
 import { FaFireFlameCurved, FaWeightScale } from 'react-icons/fa6';
 import { calculateDayCalories } from '../utils/calories';
+import { calculateWorkoutVolume } from '../utils/progressiveOverload';
 import { formatTimeOfDay, getAutoTimeOfDay } from '../utils/timeFormat';
 import InteractiveWorkoutSection from './InteractiveWorkoutSection';
 
@@ -55,6 +56,7 @@ export default function TodayTab({
 
   const userWeight = stats?.weight_stats?.current_weight_kg || 91.5;
   const cal = calculateDayCalories(todayDay, userWeight);
+  const volume = calculateWorkoutVolume(todayDay);
   const pct = todayDay.completion_percentage !== undefined ? todayDay.completion_percentage : (todayDay.completed ? 100 : 0);
   const isCompleted = !!todayDay.completed && pct >= 100;
   const isDeload = !!todayDay.is_deload;
@@ -219,7 +221,7 @@ export default function TodayTab({
         )}
 
         {/* Workout Vitals Strip */}
-        <div className="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-dark-900/90 border border-white/[0.06] mb-3 text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 rounded-2xl bg-dark-900/90 border border-white/[0.06] mb-3 text-center">
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">Est. Energy</span>
             <span className="text-sm sm:text-base font-black text-volt font-heading">
@@ -230,6 +232,15 @@ export default function TodayTab({
                 🔥 {cal.total_completed_kcal} kcal burned
               </span>
             )}
+          </div>
+          <div>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">Session Volume</span>
+            <span className="text-sm sm:text-base font-black text-cyan-400 font-mono">
+              {volume.totalCompletedVolumeKg > 0 ? `${volume.totalCompletedVolumeKg.toLocaleString()} kg` : '0 kg'}
+            </span>
+            <span className="text-[10px] text-zinc-500 font-mono block mt-0.5">
+              Tonnage Lifted
+            </span>
           </div>
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">Movements</span>
