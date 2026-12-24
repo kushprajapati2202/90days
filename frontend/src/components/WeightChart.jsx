@@ -43,7 +43,7 @@ function getSmoothSplinePath(points) {
 
 export default function WeightChart({
   weightHistory = [],
-  startWeight = 92.55,
+  startWeight = 92.8,
   targetWeight = 82.0,
   currentWeight = 91.55,
   onOpenWeightModal,

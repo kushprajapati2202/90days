@@ -1,4 +1,4 @@
-const CACHE_NAME = '90days-pro-v1';
+const CACHE_NAME = '90days-pro-v2.1.0';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

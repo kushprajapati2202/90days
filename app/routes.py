@@ -7,6 +7,8 @@ from fastapi.responses import JSONResponse
 from app.database import get_db, check_connection
 from app.models import DayUpdateModel, ProfileUpdateModel, WeightLogCreateModel
 from app.seeder import seed_database
+from app.version import APP_VERSION
+from app.config import PLAN_START_DATE, PLAN_DAY1_DISPLAY, PLAN_START_WEIGHT_KG
 from app.exercise_media import EXERCISE_MEDIA_DATABASE, STRETCHES_AND_CARDIO_DATABASE, get_exercise_media
 from app.calories import calculate_day_calories, get_exercise_met, calculate_set_calories
 from app.catalog_service import query_vault, get_vault_filters
@@ -108,6 +110,7 @@ def get_health():
             logger.warning(f"Error fetching counts for health check: {e}")
     return {
         **status,
+        "version": APP_VERSION,
         "counts": counts,
         "server_time": datetime.now(timezone.utc).isoformat()
     }
@@ -302,7 +305,7 @@ def get_profile():
     try:
         db = get_db()
         profile = db.profile.find_one({"_id": "user_profile"}, {"_id": 0})
-        if not profile or profile.get("start_date") != "2026-11-14":
+        if not profile or profile.get("start_date") != PLAN_START_DATE:
             seed_database(force_reset=True)
             profile = db.profile.find_one({"_id": "user_profile"}, {"_id": 0})
         return profile
@@ -465,7 +468,7 @@ def get_days(
 
     try:
         days = list(db.workout_days.find(query, {"_id": 0}).sort("day_number", 1))
-        if (not days or (days and days[0].get("date_display") != "14 Nov")) and not query:
+        if (not days or (days and days[0].get("date_display") != PLAN_DAY1_DISPLAY)) and not query:
             seed_database(force_reset=True)
             days = list(db.workout_days.find({}, {"_id": 0}).sort("day_number", 1))
         for d in days:
@@ -788,7 +791,7 @@ def get_stats():
         }
 
     # Weight tracking
-    start_weight = float(profile.get("start_weight_kg", 92.5))
+    start_weight = float(profile.get("start_weight_kg", PLAN_START_WEIGHT_KG))
     target_weight = float(profile.get("target_weight_kg", 82.0))
 
     # Find latest logged weight
@@ -863,7 +866,7 @@ def get_weight_history():
 
     db = get_db()
     profile = db.profile.find_one({"_id": "user_profile"}, {"_id": 0}) or {}
-    start_weight = float(profile.get("start_weight_kg", 92.5))
+    start_weight = float(profile.get("start_weight_kg", PLAN_START_WEIGHT_KG))
     target_weight = float(profile.get("target_weight_kg", 82.0))
 
     logs = list(db.weight_logs.find({}, {"_id": 0}).sort("day_number", 1))

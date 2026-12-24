@@ -20,7 +20,7 @@ A modern, full-stack fitness application engineered to turn the 90-day transform
   - 30s, 60s, 90s, 120s rest interval presets with audio alert and visual countdown.
   - Floating, minimizable timer widget accessible during workouts.
 - **Weight Loss Trajectory Tracker & Analytics**:
-  - Visual chart comparing actual logged bodyweight against the ideal linear path from **92.5 kg down to 82.0 kg** (-10.5 kg target).
+  - Visual chart comparing actual logged bodyweight against the ideal linear path from **92.8 kg down to 82.0 kg** (-10.8 kg target).
   - Interactive quick weigh-in logger.
 - **Complete 64-Exercise Library (`/exercises.html`)**:
   - Unified directory of all 64 gym movements: Chest, Shoulders, Back, Arms, Legs & Glutes, Core & Conditioning, Dynamic Warm-Up Drills, Cardio Protocols, and Post-Workout Cool-Down Stretches.

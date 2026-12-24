@@ -100,7 +100,7 @@ export default function TodayTab({
     }, 700);
   };
 
-  // Gym closure & prep window: 8 Nov 2026 to 13 Nov 2026 (Day 1 starts Nov 14)
+  // Prep window: 24 Dec 2026 to 31 Dec 2026 (Day 1 starts 1 Jan 2027)
   const isPrepWindow = (() => {
     try {
       const now = new Date();
@@ -112,7 +112,7 @@ export default function TodayTab({
       const parts = formatter.formatToParts(now);
       const dayNum = parseInt(parts.find((p) => p.type === 'day')?.value || '0', 10);
       const monthStr = parts.find((p) => p.type === 'month')?.value?.toLowerCase() || '';
-      return monthStr === 'nov' && dayNum >= 8 && dayNum <= 13;
+      return monthStr === 'dec' && dayNum >= 24;
     } catch {
       return false;
     }
@@ -120,7 +120,7 @@ export default function TodayTab({
 
   return (
     <div className="space-y-4 max-w-3xl mx-auto animate-in fade-in duration-300">
-      {/* Fresh Restart Prep & Active Recovery Notice for Nov 8-13 */}
+      {/* Fresh Restart Prep & Active Recovery Notice for Dec 24-31 */}
       {isPrepWindow && (
         <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-volt/15 via-emerald-500/10 to-volt/5 border border-volt/30 shadow-lg">
           <div className="flex items-start space-x-3">
@@ -133,14 +133,14 @@ export default function TodayTab({
                   Fresh 90-Day Restart
                 </span>
                 <span className="text-xs text-volt font-bold font-mono">
-                  Day 1 Starts Saturday, Nov 14!
+                  Day 1 Starts Friday, Jan 1!
                 </span>
               </div>
               <h3 className="text-sm sm:text-base font-bold text-white font-heading mt-1">
-                Prep & Active Recovery Week (Nov 8 – 13)
+                Prep & Active Recovery Week (Dec 24 – 31)
               </h3>
               <p className="text-xs text-zinc-300 mt-1 leading-relaxed">
-                Gym is closed Nov 8–14. Your fresh 90-day transformation officially kicks off on <strong>Saturday, Nov 14 with Day 1 Push A</strong>! Use this week to prime your body:
+                Your fresh 90-day transformation officially kicks off on <strong>Friday, Jan 1 with Day 1 Push A</strong>! Use this week to prime your body:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2.5 text-xs text-zinc-200">
                 <div className="bg-black/40 p-2 rounded-xl border border-white/5 flex items-center space-x-1.5">

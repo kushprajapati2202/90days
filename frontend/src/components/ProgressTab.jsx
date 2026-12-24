@@ -6,7 +6,7 @@ import WeightChart from './WeightChart';
 
 export default function ProgressTab({ stats, weightHistory, onOpenWeightModal, onDeleteWeightLog }) {
   const ws = stats?.weight_stats || {
-    start_weight_kg: 92.55,
+    start_weight_kg: 92.8,
     target_weight_kg: 82.0,
     current_weight_kg: 91.55,
     total_loss_kg: 1.0,
@@ -109,7 +109,7 @@ export default function ProgressTab({ stats, weightHistory, onOpenWeightModal, o
       {/* 3. PREMIUM INTERACTIVE WEIGHT TRAJECTORY CHART */}
       <WeightChart
         weightHistory={weightHistory}
-        startWeight={ws.start_weight_kg || 92.55}
+        startWeight={ws.start_weight_kg || 92.8}
         targetWeight={ws.target_weight_kg || 82.0}
         currentWeight={ws.current_weight_kg || 91.55}
         onOpenWeightModal={onOpenWeightModal}

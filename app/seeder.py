@@ -4,6 +4,7 @@ import re
 from datetime import datetime, timezone
 import logging
 from app.database import get_db, init_indexes
+from app.config import PLAN_START_DATE, PLAN_DAY1_DISPLAY, PLAN_START_WEIGHT_KG
 from app.exercise_media import get_exercise_media
 
 logger = logging.getLogger("workout_app")
@@ -209,7 +210,7 @@ def seed_database(force_reset: bool = False) -> dict:
         "user_name": "Kush Prajapati",
         "age": 26,
         "height_cm": 180,
-        "start_weight_kg": 92.5,
+        "start_weight_kg": PLAN_START_WEIGHT_KG,
         "target_weight_kg": 82.0,
         "gym_timing": "8:00 PM – 10:00 PM",
         "structure": "6 training days + 1 recovery day",
@@ -218,7 +219,7 @@ def seed_database(force_reset: bool = False) -> dict:
             "Most strength sets RPE 7–8 (finish with 2–3 good reps left); cardio RPE 5–7 (can speak in short sentences). "
             "Do not chase exhaustion. Stop for chest pain, dizziness, unusual breathlessness or sharp pain."
         ),
-        "start_date": "2026-11-14",
+        "start_date": PLAN_START_DATE,
         "total_days": 90,
         "updated_at": datetime.now(timezone.utc).isoformat()
     }
@@ -389,10 +390,10 @@ def seed_database(force_reset: bool = False) -> dict:
             db.weight_logs.delete_many({})
         db.weight_logs.insert_one({
             "day_number": 1,
-            "date_display": "14 Nov",
-            "weight_kg": 92.5,
+            "date_display": PLAN_DAY1_DISPLAY,
+            "weight_kg": PLAN_START_WEIGHT_KG,
             "notes": "Starting baseline weight",
-            "recorded_at": "2026-11-14T08:00:00"
+            "recorded_at": f"{PLAN_START_DATE}T08:00:00"
         })
 
     logger.info(f"Seeding finished. Total days: {len(days_data)}, Inserted: {inserted_count}, Updated: {updated_count}")

@@ -8,6 +8,8 @@ from fastapi.staticfiles import StaticFiles
 from app.routes import router
 from app.database import init_indexes, check_connection
 from app.seeder import seed_database
+from app.version import APP_VERSION
+from app.config import PLAN_START_DATE, PLAN_DAY1_DISPLAY
 import logging
 
 logging.basicConfig(
@@ -24,7 +26,7 @@ async def lifespan(app: FastAPI):
     if conn["status"] == "connected":
         logger.info("MongoDB Atlas connected successfully.")
         init_indexes()
-        # Seed if empty or if plan schedule needs resync to 14 Nov 2026
+        # Seed if empty or if plan schedule needs resync to PLAN_START_DATE
         from app.database import get_db
         db = get_db()
         profile = db.profile.find_one({"_id": "user_profile"})
@@ -32,8 +34,8 @@ async def lifespan(app: FastAPI):
         if db.workout_days.count_documents({}) == 0:
             logger.info("Database empty, running initial seed...")
             seed_database(force_reset=True)
-        elif not profile or profile.get("start_date") != "2026-11-14" or not day1 or day1.get("date_display") != "14 Nov":
-            logger.info("Detected legacy schedule or date mismatch. Reseeding for fresh start on Nov 14...")
+        elif not profile or profile.get("start_date") != PLAN_START_DATE or not day1 or day1.get("date_display") != PLAN_DAY1_DISPLAY:
+            logger.info(f"Detected legacy schedule or date mismatch. Reseeding for fresh start on {PLAN_START_DATE}...")
             seed_database(force_reset=True)
     else:
         logger.warning(f"Could not connect to MongoDB Atlas at startup: {conn.get('error')}")
@@ -43,7 +45,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="90-Day Fat-Loss & Strength Tracker",
     description="Full-stack tracker for the 90-day transformation plan with MongoDB Atlas backend",
-    version="1.0.0",
+    version=APP_VERSION,
     lifespan=lifespan
 )
 
