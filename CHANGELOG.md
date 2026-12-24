@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.1.1 - 24 Dec 2026
+
+- Re-release of v2.1.0 so that Vercel deploys it (no app changes)
+
 ## v2.1.0 - 24 Dec 2026
 
 - 90-day plan reset: Day 1 = 1 Jan 2027, Day 90 = 31 Mar 2027
