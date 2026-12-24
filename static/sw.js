@@ -1,9 +1,13 @@
-const CACHE_NAME = '90days-pro-v2.1.1';
+const CACHE_NAME = '90days-pro-v2.2.0';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/favicon.svg',
+  '/install.js',
+  '/versions.js',
+  '/changelog.md',
+  '/icon-192.png',
   '/assets/index-DUHXq7s-.js',
   '/assets/index-Bl-UUWYB.css'
 ];

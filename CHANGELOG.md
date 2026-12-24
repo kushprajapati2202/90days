@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.2.0 - 24 Dec 2026
+
+- Install app button on phones
+- New app icon: 90 with a barbell
+- Bigger version badge; tap it to see the version history
+
 ## v2.1.1 - 24 Dec 2026
 
 - Re-release of v2.1.0 so that Vercel deploys it (no app changes)

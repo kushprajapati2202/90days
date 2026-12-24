@@ -47,7 +47,10 @@ def main():
     changelog = ROOT / "CHANGELOG.md"
     title, _, history = changelog.read_text(encoding="utf-8").partition("\n")
     entry = f"## v{new} - {date}\n\n" + "\n".join(f"- {n}" for n in notes)
-    pending.append((changelog, f"{title}\n\n{entry}\n\n{history.strip()}".rstrip() + "\n"))
+    text = f"{title}\n\n{entry}\n\n{history.strip()}".rstrip() + "\n"
+    # The app shows the copies as its version history.
+    for path in (changelog, ROOT / "frontend/public/changelog.md", ROOT / "static/changelog.md"):
+        pending.append((path, text))
 
     for path, text in pending:
         path.write_text(text, encoding="utf-8", newline="\n")

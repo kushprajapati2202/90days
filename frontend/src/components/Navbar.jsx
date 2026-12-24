@@ -32,7 +32,7 @@ export default function Navbar({ activeTab, setActiveTab, stats, onOpenWeightMod
           <div>
             <div className="flex items-center space-x-1.5">
               <span className="font-heading font-black text-sm sm:text-base tracking-wider text-white">90DAYS</span>
-              <span className="text-[9px] font-black px-1.5 py-0.5 rounded bg-volt text-dark-950 uppercase tracking-widest">{document.querySelector('meta[name="app-version"]')?.content || 'PRO'}</span>
+              <button type="button" title="Version history" onClick={(e) => { e.stopPropagation(); window.showVersions?.(); }} className="text-[11px] font-black px-2 py-1 rounded-lg bg-volt text-dark-950 cursor-pointer">{document.querySelector('meta[name="app-version"]')?.content || 'PRO'}</button>
             </div>
             <p className="text-[10px] text-zinc-400 font-semibold tracking-wide hidden min-[360px]:flex items-center space-x-1">
               <span>Kush</span>
