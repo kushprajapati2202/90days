@@ -170,11 +170,11 @@ export default function VaultTab({ onSelectExerciseGuide }) {
               <h2 className="text-sm sm:text-base font-extrabold text-white font-heading tracking-tight flex items-center space-x-2">
                 <span>Movement & Anatomy Vault</span>
                 <span className="px-2 py-0.5 rounded-full bg-volt/15 text-volt text-[10px] font-mono font-bold border border-volt/30">
-                  {filterStats.total ? `${filterStats.total.toLocaleString()} Exercises` : '2,140+ Exercises'}
+                  {filterStats.total ? `${filterStats.total.toLocaleString()} Exercises` : '2,000+ Exercises'}
                 </span>
               </h2>
               <p className="text-[11px] text-zinc-400">
-                Comprehensive movement library with dual-angle photos, animated executions, form cues & YouTube guides.
+                Our own movement library with animations, muscles worked, form steps & common mistakes.
               </p>
             </div>
           </div>
@@ -286,7 +286,7 @@ export default function VaultTab({ onSelectExerciseGuide }) {
         <div className="py-20 text-center">
           <div className="w-9 h-9 border-2 border-volt border-t-transparent rounded-full animate-spin mx-auto mb-3" />
           <p className="text-xs font-bold text-white">Loading exercise library...</p>
-          <p className="text-[11px] text-zinc-400 mt-0.5">Accessing 2,200+ exercise movements & protocols...</p>
+          <p className="text-[11px] text-zinc-400 mt-0.5">Accessing 2,000+ exercises...</p>
         </div>
       ) : exercises.length === 0 ? (
         <div className="py-16 text-center bg-dark-850 rounded-3xl border border-white/[0.06] p-6 space-y-3">

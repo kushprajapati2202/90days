@@ -2,11 +2,8 @@
 export const CONDITIONING_MEDIA = {
   stepper: {
     display_name: 'Aerobic Stepper / Side Steps',
-    gif_url: 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Step-up_with_Knee_Raise/0.jpg',
-    images: [
-      'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Step-up_with_Knee_Raise/0.jpg',
-      'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Step-up_with_Knee_Raise/1.jpg',
-    ],
+    gif_url: '/anim/step_up-none.svg',
+    images: ['/anim/step_up-none.svg'],
     category: 'Conditioning',
     equipment: 'Stepper / Low Box',
     primary_muscles: ['Glutes', 'Quads', 'Calves'],
@@ -19,11 +16,8 @@ export const CONDITIONING_MEDIA = {
   },
   'mountain climber': {
     display_name: 'Mountain Climbers',
-    gif_url: 'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0630-RJgzwny.gif',
-    images: [
-      'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0630-RJgzwny.gif',
-      'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Mountain_Climbers/0.jpg',
-    ],
+    gif_url: '/anim/mountain_climber-none.svg',
+    images: ['/anim/mountain_climber-none.svg'],
     category: 'Core & Cardio',
     equipment: 'Floor / Mat',
     primary_muscles: ['Core & Hip Flexors', 'Abdominals'],
@@ -36,8 +30,8 @@ export const CONDITIONING_MEDIA = {
   },
   push: {
     display_name: 'Standard Push-Ups',
-    gif_url: 'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0662-L6iI2x4.gif',
-    images: ['https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0662-L6iI2x4.gif'],
+    gif_url: '/anim/push_up-none.svg',
+    images: ['/anim/push_up-none.svg'],
     category: 'Bodyweight Strength',
     equipment: 'Floor',
     primary_muscles: ['Chest', 'Triceps', 'Shoulders'],
@@ -50,8 +44,8 @@ export const CONDITIONING_MEDIA = {
   },
   plank: {
     display_name: 'Forearm Plank',
-    gif_url: 'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/3544-5VXmnV5.gif',
-    images: ['https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/3544-5VXmnV5.gif'],
+    gif_url: '/anim/plank-none.svg',
+    images: ['/anim/plank-none.svg'],
     category: 'Core Stability',
     equipment: 'Mat',
     primary_muscles: ['Transverse Abdominis', 'Core'],
@@ -64,11 +58,8 @@ export const CONDITIONING_MEDIA = {
   },
   jack: {
     display_name: 'Jumping Jacks (or Step Jacks)',
-    gif_url: 'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0501-13c5F4N.gif',
-    images: [
-      'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/0501-13c5F4N.gif',
-      'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Box_Skip/0.jpg',
-    ],
+    gif_url: '/anim/jumping_jack-none.svg',
+    images: ['/anim/jumping_jack-none.svg'],
     category: 'Aerobic Warmup',
     equipment: 'Bodyweight',
     primary_muscles: ['Calves', 'Cardiovascular Endurance'],
@@ -81,8 +72,8 @@ export const CONDITIONING_MEDIA = {
   },
   squat: {
     display_name: 'Bodyweight Air Squats',
-    gif_url: 'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1457-3NqmR61.gif',
-    images: ['https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/1457-3NqmR61.gif'],
+    gif_url: '/anim/squat-none.svg',
+    images: ['/anim/squat-none.svg'],
     category: 'Bodyweight Strength',
     equipment: 'Bodyweight',
     primary_muscles: ['Quads', 'Glutes'],
@@ -95,11 +86,8 @@ export const CONDITIONING_MEDIA = {
   },
   skip: {
     display_name: 'Shadow Rope Skipping',
-    gif_url: 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Fast_Skipping/0.jpg',
-    images: [
-      'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Fast_Skipping/0.jpg',
-      'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Fast_Skipping/1.jpg',
-    ],
+    gif_url: '/anim/skip-none.svg',
+    images: ['/anim/skip-none.svg'],
     category: 'Aerobic Footwork',
     equipment: 'Bodyweight',
     primary_muscles: ['Calves', 'Cardio Endurance'],
@@ -112,8 +100,8 @@ export const CONDITIONING_MEDIA = {
   },
   knee: {
     display_name: 'High Knees / Marching',
-    gif_url: 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Step-up_with_Knee_Raise/0.jpg',
-    images: ['https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Step-up_with_Knee_Raise/0.jpg'],
+    gif_url: '/anim/high_knees-none.svg',
+    images: ['/anim/high_knees-none.svg'],
     category: 'Cardio & Mobility',
     equipment: 'Bodyweight',
     primary_muscles: ['Hip Flexors', 'Abdominals'],
@@ -126,8 +114,8 @@ export const CONDITIONING_MEDIA = {
   },
   'cross trainer': {
     display_name: 'Cross Trainer (Elliptical)',
-    gif_url: 'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2141-8qW1u6q.gif',
-    images: ['https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2141-8qW1u6q.gif'],
+    gif_url: '/anim/elliptical-none.svg',
+    images: ['/anim/elliptical-none.svg'],
     category: 'Low-Impact Cardio',
     equipment: 'Elliptical Cross Trainer',
     primary_muscles: ['Cardiovascular System', 'Full Body Endurance'],
@@ -140,8 +128,8 @@ export const CONDITIONING_MEDIA = {
   },
   treadmill: {
     display_name: 'Treadmill Incline / Brisk Walk',
-    gif_url: 'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2142-2b2p59z.gif',
-    images: ['https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2142-2b2p59z.gif'],
+    gif_url: '/anim/treadmill-none.svg',
+    images: ['/anim/treadmill-none.svg'],
     category: 'Aerobic Cardio',
     equipment: 'Treadmill',
     primary_muscles: ['Cardiovascular System', 'Leg Endurance'],
@@ -154,8 +142,8 @@ export const CONDITIONING_MEDIA = {
   },
   cycle: {
     display_name: 'Stationary Cycling',
-    gif_url: 'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2144-8iKqK4L.gif',
-    images: ['https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2144-8iKqK4L.gif'],
+    gif_url: '/anim/cycle-none.svg',
+    images: ['/anim/cycle-none.svg'],
     category: 'Low-Impact Cardio',
     equipment: 'Stationary Bike',
     primary_muscles: ['Quads', 'Hamstrings', 'Cardio'],
@@ -168,8 +156,8 @@ export const CONDITIONING_MEDIA = {
   },
   walk: {
     display_name: 'Easy Recovery Walk',
-    gif_url: 'https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2142-2b2p59z.gif',
-    images: ['https://cdn.jsdelivr.net/gh/hasaneyldrm/exercises-dataset@main/videos/2142-2b2p59z.gif'],
+    gif_url: '/anim/walk-none.svg',
+    images: ['/anim/walk-none.svg'],
     category: 'Active Recovery',
     equipment: 'Treadmill / Outdoors',
     primary_muscles: ['Aerobic Conditioning', 'Calves'],

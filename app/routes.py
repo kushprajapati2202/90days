@@ -130,7 +130,7 @@ def get_vault_exercises_endpoint(
     page: int = Query(1, ge=1),
     limit: int = Query(48, ge=1, le=100)
 ):
-    """Query the unified 2,200+ exercise library with pagination, muscle/group, and equipment filters."""
+    """Query the 90Days exercise library with pagination, muscle/group, and equipment filters."""
     skip = (page - 1) * limit
     res = query_vault(group=group, equipment=equipment, search=search, skip=skip, limit=limit)
     res["page"] = page
@@ -138,7 +138,7 @@ def get_vault_exercises_endpoint(
 
 @router.get("/exercises/vault/filters")
 def get_vault_filters_endpoint():
-    """Return live movement counts per category and equipment for the 2,200+ exercise library."""
+    """Return live movement counts per category and equipment for the exercise library."""
     return get_vault_filters()
 
 @router.get("/exercises")
@@ -194,109 +194,6 @@ def get_all_exercises(
     return {
         "total": len(unified),
         "exercises": unified
-    }
-
-@router.get("/catalog")
-def get_exercise_catalog(
-    body_part: Optional[str] = None,
-    equipment: Optional[str] = None,
-    target: Optional[str] = None,
-    search: Optional[str] = None,
-    limit: int = Query(50, ge=1, le=200),
-    skip: int = Query(0, ge=0)
-):
-    """Query the 1,324-exercise ExerciseDB collection in MongoDB Atlas."""
-    db = get_db()
-    col = db["exercise_catalog"]
-    
-    query = {}
-    if body_part and body_part.lower() != "all":
-        query["body_part"] = {"$regex": f"^{body_part}$", "$options": "i"}
-    if equipment and equipment.lower() != "all":
-        query["equipment"] = {"$regex": equipment, "$options": "i"}
-    if target and target.lower() != "all":
-        query["target_muscle"] = {"$regex": target, "$options": "i"}
-    if search:
-        s = search.strip()
-        query["$or"] = [
-            {"name": {"$regex": s, "$options": "i"}},
-            {"target_muscle": {"$regex": s, "$options": "i"}},
-            {"equipment": {"$regex": s, "$options": "i"}},
-            {"body_part": {"$regex": s, "$options": "i"}}
-        ]
-        
-    total = col.count_documents(query)
-    exercises = list(col.find(query, {"_id": 0}).skip(skip).limit(limit))
-    return {
-        "total": total,
-        "limit": limit,
-        "skip": skip,
-        "exercises": exercises
-    }
-
-@router.get("/catalog/filters")
-def get_catalog_filters():
-    """Return distinct body parts, equipment, and target muscles for ExerciseDB."""
-    db = get_db()
-    col = db["exercise_catalog"]
-    return {
-        "body_parts": sorted(col.distinct("body_part")),
-        "equipment": sorted(col.distinct("equipment")),
-        "targets": sorted(col.distinct("target_muscle")),
-        "total_exercises": col.count_documents({})
-    }
-
-@router.get("/catalog-876")
-def get_catalog_876(
-    category: Optional[str] = None,
-    level: Optional[str] = None,
-    equipment: Optional[str] = None,
-    search: Optional[str] = None,
-    muscle: Optional[str] = None,
-    limit: int = Query(50, ge=1, le=200),
-    skip: int = Query(0, ge=0)
-):
-    """Query the 876-exercise Free-Exercise-DB collection in MongoDB Atlas."""
-    db = get_db()
-    col = db["exercise_catalog_876"]
-    
-    query = {}
-    if category and category.lower() != "all":
-        query["category"] = {"$regex": f"^{category}$", "$options": "i"}
-    if level and level.lower() != "all":
-        query["level"] = {"$regex": f"^{level}$", "$options": "i"}
-    if equipment and equipment.lower() != "all":
-        query["equipment"] = {"$regex": equipment, "$options": "i"}
-    if muscle and muscle.lower() != "all":
-        query["primary_muscles"] = {"$regex": muscle, "$options": "i"}
-    if search:
-        s = search.strip()
-        query["$or"] = [
-            {"name": {"$regex": s, "$options": "i"}},
-            {"equipment": {"$regex": s, "$options": "i"}},
-            {"category": {"$regex": s, "$options": "i"}},
-            {"primary_muscles": {"$regex": s, "$options": "i"}}
-        ]
-        
-    total = col.count_documents(query)
-    exercises = list(col.find(query, {"_id": 0}).skip(skip).limit(limit))
-    return {
-        "total": total,
-        "limit": limit,
-        "skip": skip,
-        "exercises": exercises
-    }
-
-@router.get("/catalog-876/filters")
-def get_catalog_876_filters():
-    """Return distinct categories, equipment, and levels for Free-Exercise-DB (876)."""
-    db = get_db()
-    col = db["exercise_catalog_876"]
-    return {
-        "categories": sorted(col.distinct("category")),
-        "levels": sorted(col.distinct("level")),
-        "equipment": sorted(col.distinct("equipment")),
-        "total_exercises": col.count_documents({})
     }
 
 @router.get("/profile")
@@ -393,33 +290,15 @@ def parse_and_enrich_conditioning_and_cardio(d: dict):
     d["parsed_cardio"] = parsed_cardio
 
 def enrich_day_exercise_gifs(d: dict) -> dict:
-    """Enrich day exercises, warmups, and cooldowns with high-quality animated GIFs."""
+    """Attach our animation to every exercise, warm-up and cool-down of a day."""
     if not d:
         return d
-    exercises = d.get("parsed_exercises") or []
-    for ex in exercises:
-        name = ex.get("name", "")
-        media = get_exercise_media(name)
-        if media:
-            ex_media = dict(ex.get("media") or media)
-            if media.get("gif_url"):
-                ex_media["gif_url"] = media["gif_url"]
-                ex["gif_url"] = media["gif_url"]
-                imgs = [media["gif_url"]] + [img for img in (ex_media.get("images") or media.get("images") or []) if img != media["gif_url"]]
-                ex_media["images"] = imgs
-            ex["media"] = ex_media
-    for stretch_list in ["warmup_stretches", "cooldown_stretches"]:
-        for s in d.get(stretch_list) or []:
-            name = s.get("name", "")
-            media = get_exercise_media(name)
-            if media:
-                s_media = dict(s.get("media") or media)
-                if media.get("gif_url"):
-                    s_media["gif_url"] = media["gif_url"]
-                    s["gif_url"] = media["gif_url"]
-                    imgs = [media["gif_url"]] + [img for img in (s_media.get("images") or media.get("images") or []) if img != media["gif_url"]]
-                    s_media["images"] = imgs
-                s["media"] = s_media
+    for key in ("parsed_exercises", "warmup_stretches", "cooldown_stretches"):
+        for item in d.get(key) or []:
+            media = get_exercise_media(item.get("name", ""))
+            # Days saved earlier can still hold old picture links, so always replace them.
+            item["media"] = {**(item.get("media") or {}), **media, "gif_url": media.get("gif_url", ""), "images": media.get("images", [])}
+            item["gif_url"] = media.get("gif_url", "")
     parse_and_enrich_conditioning_and_cardio(d)
     return d
 
