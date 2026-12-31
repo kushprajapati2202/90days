@@ -27,10 +27,7 @@ export function getExerciseHistory(exerciseName, currentDayNumber, allDays = [])
     if (day.day_number >= currentDayNumber) continue;
 
     const exercises = day.parsed_exercises || [];
-    const matched = exercises.find((e) => {
-      const eName = (e.name || '').trim().toLowerCase();
-      return eName === cleanName || eName.includes(cleanName) || cleanName.includes(eName);
-    });
+    const matched = exercises.find((e) => (e.name || '').trim().toLowerCase() === cleanName);
 
     if (matched && matched.logged_sets && matched.logged_sets.length > 0) {
       // Filter sets with actual recorded numeric weight or reps
@@ -86,24 +83,37 @@ export function getExerciseHistory(exerciseName, currentDayNumber, allDays = [])
     }, allRecordedSets[0]);
   }
 
-  // Generate actionable progressive overload guidance
-  let overloadTip = '';
-  if (topLastSet) {
-    const topW = Number(topLastSet.weight_kg) || 0;
-    const topR = Number(topLastSet.reps) || 0;
-    if (topW > 0) {
-      overloadTip = `Aim for ${topW} kg × ${topR + 1}+ reps, or +1–2.5 kg`;
-    } else if (topR > 0) {
-      overloadTip = `Aim for ${topR + 1}+ controlled reps`;
-    }
-  }
-
   return {
     lastSession,
     topLastSet,
     allTimeBest,
-    overloadTip,
   };
+}
+
+/**
+ * Double progression: add reps until every set reaches the top of the range, then add weight.
+ * @param {Object|null} history - Result of getExerciseHistory
+ * @param {string} target - e.g. "3×8–12 each leg"
+ * @returns {string|null} What to aim for today
+ */
+export function getNextTarget(history, target) {
+  if (!history) return null;
+  const range = target.match(/×(\d+)(?:–(\d+))?/);
+  if (!range) return null;
+  const low = Number(range[1]);
+  const high = Number(range[2] || range[1]);
+  const unit = target.includes('sec') ? 'seconds' : 'reps';
+  const weight = Number(history.topLastSet.weight_kg) || 0;
+  const topSets = history.lastSession.sets.filter((s) => (Number(s.weight_kg) || 0) === weight);
+  const lowestReps = Math.min(...topSets.map((s) => Number(s.reps) || 0));
+  if (lowestReps === 0) return null;
+  if (lowestReps >= high) {
+    return weight > 0
+      ? `You reached ${high} ${unit}. Try ${weight + 2.5} kg for ${low}+ ${unit}.`
+      : `You reached ${high} ${unit}. Slow the movement down or make it harder.`;
+  }
+  const goal = Math.min(high, Math.max(low, lowestReps + 1));
+  return weight > 0 ? `Stay at ${weight} kg and aim for ${goal} ${unit} in every set.` : `Aim for ${goal} ${unit} in every set.`;
 }
 
 /**

@@ -91,8 +91,8 @@ export default function RestTimer({ isOpen, onClose, secondsLeft, isRunning, onT
       </div>
 
       {/* Preset Chips */}
-      <div className="grid grid-cols-4 gap-1.5 my-3">
-        {[45, 60, 90, 120].map((sec) => (
+      <div className="grid grid-cols-3 gap-1.5 my-3">
+        {[20, 30, 45, 60, 90, 120].map((sec) => (
           <button
             key={sec}
             onClick={() => onSetPreset(sec)}

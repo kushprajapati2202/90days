@@ -64,10 +64,7 @@ def init_indexes():
     try:
         db = get_db()
         db.workout_days.create_index([("day_number", ASCENDING)], unique=True)
-        db.workout_days.create_index([("week_number", ASCENDING)])
-        db.workout_days.create_index([("phase", ASCENDING)])
-        db.workout_days.create_index([("completed", ASCENDING)])
-        db.weight_logs.create_index([("recorded_at", ASCENDING)])
+        db.weight_logs.create_index([("day_number", ASCENDING)])
         logger.info("MongoDB indexes verified.")
     except Exception as e:
         logger.warning(f"Error creating indexes: {e}")

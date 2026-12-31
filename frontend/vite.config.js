@@ -23,6 +23,8 @@ export default defineConfig({
     },
   },
   server: {
+    // data/plan.json is shared with the backend
+    fs: { allow: ['..'] },
     proxy: {
       '/api': {
         target: 'http://localhost:8000',

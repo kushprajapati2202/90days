@@ -1,89 +1,46 @@
-# 90-Day Fat-Loss + Strength Workout Application ⚡
+# 90DAYS PRO
 
-A modern, full-stack fitness application engineered to turn the 90-day transformation plan into an interactive gym tracker. All workout days, exercises, user profile, coaching principles, and weight tracking are stored in **MongoDB Atlas**.
+Tracker for a 90-day weight loss plan: 92.4 kg to 80 kg, 1 January to 31 March 2027, pure vegetarian, 6 gym days a week.
 
----
+## Features
 
-## 🚀 Key Features
+- **Today**: the day's workout, weigh-in against the day's target weight, and daily targets for water, steps, sleep and protein
+- **Workout logger**: warm-up, strength sets, cardio circuit, abs and cool-down, with rest timers set to the phase, personal records and a suggestion for the next load
+- **Workouts**: all 90 days with search and filters
+- **Progress**: weight chart with the planned line, phase milestones and InBody scan comparison
+- **Diet**: meals to tick off with calories and macros, swaps for each weekday, grocery checklist and food rules
+- Installs as a phone app. Changes made offline are kept on the phone and saved when it is back online.
 
-- **MongoDB Atlas Integration**: All 90 days, profile metrics, workout exercises, coaching notes, and weight history are persisted in real time.
-- **90-Day Transformation Roadmap**:
-  - **Phase 1: Foundation (Weeks 1–4, Days 1–28)**: Base mechanics, safe cardio habit, recovery rhythm. (Deload Week 4).
-  - **Phase 2: Progress (Weeks 5–9, Days 29–60)**: Progressive overload, 8k–9k steps, metabolic conditioning. (Deload Week 8).
-  - **Phase 3: Consolidate (Weeks 10–13, Days 61–90)**: Peak strength and conditioning, 8k–10k steps. (Deload Week 12).
-- **Interactive Workout Day View & Set Logger**:
-  - Prescribed strength exercises with set × rep ranges (e.g. Bench press 3×8–10, Squats, Romanian Deadlifts, Lat Pulldowns).
-  - Interactive table to log weight (kg) and reps set-by-set with completion checkboxes.
-  - Mandatory warm-up mobility routine and cool-down walk checklist.
-  - Bodyweight / conditioning and cardio protocol guidance.
-- **Built-in Gym Rest Interval Timer**:
-  - 30s, 60s, 90s, 120s rest interval presets with audio alert and visual countdown.
-  - Floating, minimizable timer widget accessible during workouts.
-- **Weight Loss Trajectory Tracker & Analytics**:
-  - Visual chart comparing actual logged bodyweight against the ideal linear path from **92.8 kg down to 82.0 kg** (-10.8 kg target).
-  - Interactive quick weigh-in logger.
-- **Complete 64-Exercise Library (`/exercises.html`)**:
-  - Unified directory of all 64 gym movements: Chest, Shoulders, Back, Arms, Legs & Glutes, Core & Conditioning, Dynamic Warm-Up Drills, Cardio Protocols, and Post-Workout Cool-Down Stretches.
-  - Side-by-side Start & Peak Contraction demonstration photos for every movement.
-  - Live real-time search and filter tabs by muscle group and equipment.
-  - One-click access to certified YouTube HD video tutorials and posture execution cues.
-- **8 Important Coaching Rules**:
-  - Accessible modal containing all guidance: fatigue prevention, progressive overload increments, RPE reserves (RPE 7–8 strength, RPE 5–7 cardio), knee/joint modifications, hydration, and nutrition timing for 8–10 PM workouts.
-- **Fast Filter & Search**:
-  - Search by exercise name or cardio type.
-  - Filter by Phase, Week (1–13), Deload days, Recovery days, or Completion status.
-- **One-Click Data Backup & Export**:
-  - Export all MongoDB Atlas plan data as JSON.
+## The plan
 
----
+Everything about the plan is in `data/plan.json`. The backend builds the 90 days from it (`app/plan.py`) and the frontend imports it.
 
-## 🛠️ Tech Stack
+**Changing `version` in that file resets the tracker.** On the next start the old days, weights and profile are copied to the `archive_*` collections and a fresh plan is loaded. Leave `version` alone if you only edit text that the frontend shows (diet, guides, InBody).
 
-- **Backend**: Python 3.12, FastAPI, Uvicorn, PyMongo, Pydantic, Python-dotenv
-- **Database**: MongoDB Atlas (`workout90_db` cluster)
-- **Frontend**: Responsive Single-Page Application (HTML5, TailwindCSS, Lucide Icons, Chart.js, Vanilla ES6 JS)
+## Run it
 
----
-
-## 🏃 Quick Start
-
-### 1. Install Dependencies
 ```bash
 pip install -r requirements.txt
+cp .env.example .env    # then add your MongoDB connection string
+python run.py           # http://localhost:8000
 ```
 
-### 2. Configure Environment (`.env`)
-The database connection string is already configured in `.env`:
-```env
-MONGODB_URI=mongodb+srv://kushprajapati2202_db_user:VnImiBqq9umjV6Vasd@cluster0.wcna3yz.mongodb.net/?retryWrites=true&w=majority
-DATABASE_NAME=workout90_db
-PORT=8000
-HOST=0.0.0.0
-```
+After changing the frontend, run `npm run build`. It writes to `static/`, which is what gets served. If the file names in `static/assets` change, update them in `frontend/public/sw.js` and build again.
 
-### 3. Run the Application
-```bash
-python run.py
-```
-Open your browser at:
-👉 **[http://localhost:8000](http://localhost:8000)**
-
----
-
-## 📡 REST API Endpoints
+## API
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/api/health` | Check MongoDB Atlas connectivity & document counts |
-| `GET` | `/api/profile` | Retrieve athlete profile and targets |
-| `PUT` | `/api/profile` | Update athlete metrics |
-| `GET` | `/api/coaching-notes` | Retrieve 8 coaching guidelines |
-| `GET` | `/api/days` | Get workout days (supports `week`, `phase`, `completed`, `is_deload`, `search`) |
-| `GET` | `/api/days/{day_number}` | Get full details for a single day |
-| `PATCH` | `/api/days/{day_number}` | Update workout day (log weights, reps, steps, notes, status) |
-| `POST` | `/api/days/{day_number}/toggle` | Quick toggle completion status |
-| `GET` | `/api/stats` | Overall completion %, streaks, phase breakdowns, weight progress |
-| `GET` | `/api/weight-history` | Weight logs & ideal trajectory curve |
-| `POST` | `/api/weight-log` | Log a weight entry directly |
-| `GET` | `/api/export` | Download full database backup as JSON |
+| GET | `/api/health` | Database connection and versions (read only) |
+| GET, PUT | `/api/profile` | Profile and stocked groceries |
+| GET | `/api/days`, `/api/days/{day}` | Workout days |
+| PUT | `/api/days/{day}` | Save sets, ticks, meals, habits and notes |
+| GET | `/api/stats` | Completion, streaks, phases, weeks and weight progress |
+| GET | `/api/weight-history` | Weigh-ins with the target for each day |
+| POST | `/api/weight-log` | Log a weigh-in for a date |
+| DELETE | `/api/weight-log/{day}` | Delete a weigh-in |
+| GET | `/api/export` | Download everything as JSON |
 
+## Release
+
+`python3 scripts/bump_version.py patch|minor|major "what changed"` updates the version everywhere, including the changelog shown in the app.

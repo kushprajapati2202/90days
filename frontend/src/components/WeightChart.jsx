@@ -43,13 +43,13 @@ function getSmoothSplinePath(points) {
 
 export default function WeightChart({
   weightHistory = [],
-  startWeight = 92.8,
-  targetWeight = 82.0,
-  currentWeight = 91.55,
+  startWeight,
+  targetWeight,
+  currentWeight,
   onOpenWeightModal,
 }) {
   const [timeframe, setTimeframe] = useState('ALL'); // '7D', '14D', '30D', 'ALL'
-  const [viewMode, setViewMode] = useState('focused'); // 'focused' (zoomed in to progress) or 'runway' (full 82kg span)
+  const [viewMode, setViewMode] = useState('focused'); // 'focused' (zoomed in to progress) or 'runway' (full span to the goal)
   const [hoveredPoint, setHoveredPoint] = useState(null);
   const [showTrend, setShowTrend] = useState(true);
   const svgRef = useRef(null);
@@ -63,24 +63,19 @@ export default function WeightChart({
       ];
     }
 
-    const sorted = [...weightHistory].sort((a, b) => {
-      const da = new Date(a.recorded_at || a.date || 0);
-      const db = new Date(b.recorded_at || b.date || 0);
-      return da - db;
-    });
+    const sorted = [...weightHistory].sort((a, b) => a.day_number - b.day_number);
 
     return sorted.map((item, idx) => {
       const w = item.weight_kg !== undefined ? Number(item.weight_kg) : Number(item.weight || currentWeight);
       const dStr = item.date_display || (item.date ? String(item.date).slice(5) : `D${idx + 1}`);
-      const fullDate = item.recorded_at
-        ? new Date(item.recorded_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
-        : (item.date || `Entry ${idx + 1}`);
+      const fullDate = new Date(item.date).toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
       return {
-        id: item._id || idx,
+        id: item.day_number,
         weight: w,
         dateDisplay: dStr,
         fullDate,
-        dayNumber: item.day_number || (idx + 1),
+        dayNumber: item.day_number > 0 ? item.day_number : null,
+        planWeight: item.target_weight_kg,
         notes: item.notes || '',
         raw: item,
       };
@@ -200,6 +195,15 @@ export default function WeightChart({
 
   const movingAvgPath = useMemo(() => getSmoothSplinePath(movingAvgPoints), [movingAvgPoints]);
   const latest7DayAvg = movingAvgPoints.length > 0 ? movingAvgPoints[movingAvgPoints.length - 1].avgWeight : latestWeight;
+
+  // Planned weight on each logged day
+  const planPath = useMemo(() => {
+    const plotH = height - padTop - padBottom;
+    return points
+      .filter((p) => p.planWeight !== undefined)
+      .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${height - padBottom - ((p.planWeight - minW) / Math.max(0.1, maxW - minW)) * plotH}`)
+      .join(' ');
+  }, [points, minW, maxW]);
 
   // Linear Regression Trendline
   const trendlinePoints = useMemo(() => {
@@ -360,7 +364,7 @@ export default function WeightChart({
                   ? 'bg-volt text-dark-950 font-black shadow-md shadow-volt/20'
                   : 'text-zinc-400 hover:text-white'
               }`}
-              title="Full 90-day runway down to your 82kg target"
+              title="Full 90-day runway down to your target"
             >
               <Maximize2 className="w-3 h-3" />
               <span>Goal Runway</span>
@@ -484,6 +488,10 @@ export default function WeightChart({
               <stop offset="100%" stopColor="#CCFF00" stopOpacity="0.0" />
             </linearGradient>
 
+            <clipPath id="plotArea">
+              <rect x={padLeft} y={padTop} width={width - padLeft - padRight} height={height - padTop - padBottom} />
+            </clipPath>
+
             {/* Neon line glow filter */}
             <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
               <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#CCFF00" floodOpacity="0.45" />
@@ -594,6 +602,11 @@ export default function WeightChart({
             />
           )}
 
+          {/* Planned weight line */}
+          {points.length > 1 && planPath && (
+            <path d={planPath} fill="none" stroke="#f59e0b" strokeWidth="2" clipPath="url(#plotArea)" />
+          )}
+
           {/* Linear Trendline */}
           {trendlinePoints && (
             <line
@@ -666,7 +679,6 @@ export default function WeightChart({
                     r={isHovered ? 10 : 8}
                     fill="#CCFF00"
                     fillOpacity={isHovered ? 0.35 : 0.2}
-                    className="animate-pulse"
                   />
                 )}
 
@@ -823,6 +835,11 @@ export default function WeightChart({
             <span className="text-zinc-500 font-mono text-[10px] hidden sm:inline">(Fluctuation Filtered)</span>
           </span>
         </label>
+
+        <span className="flex items-center space-x-1.5 text-[11px] font-bold text-amber-400">
+          <span className="w-3.5 h-0.5 bg-amber-400 inline-block" />
+          <span>Planned weight</span>
+        </span>
 
         <span className="text-[10px] text-zinc-400 font-mono">
           Touch or drag across points to inspect daily weigh-ins

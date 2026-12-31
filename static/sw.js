@@ -8,8 +8,8 @@ const STATIC_ASSETS = [
   '/versions.js',
   '/changelog.md',
   '/icon-192.png',
-  '/assets/index-DUHXq7s-.js',
-  '/assets/index-Bl-UUWYB.css'
+  '/assets/index-BseENh_Y.js',
+  '/assets/index-fNpXjnVq.css'
 ];
 
 // Install Event: pre-cache static app shell

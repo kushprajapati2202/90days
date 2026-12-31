@@ -31,7 +31,7 @@ export default function WeightModal({ isOpen, onClose, currentWeight, onWeightLo
     setError('');
 
     try {
-      await api.logWeight(weight, notes, date, autoTimeOfDay);
+      await api.logWeight(weight, notes, date);
       if (onWeightLogged) onWeightLogged();
       onClose();
     } catch (err) {
@@ -81,6 +81,8 @@ export default function WeightModal({ isOpen, onClose, currentWeight, onWeightLo
               <input
                 type="number"
                 step="0.05"
+                min="30"
+                max="300"
                 required
                 value={weight === 0 || weight === '0' ? '' : weight}
                 onChange={(e) => setWeight(e.target.value)}
@@ -91,7 +93,7 @@ export default function WeightModal({ isOpen, onClose, currentWeight, onWeightLo
                     e.target.select();
                   }
                 }}
-                placeholder="91.5"
+                placeholder="92.4"
                 className="w-full bg-dark-900 border border-white/10 rounded-xl pl-3 pr-8 py-3 text-base font-mono font-bold text-white focus:outline-none focus:border-volt"
               />
               <span className="absolute right-3.5 top-3.5 text-xs text-zinc-500 font-bold">kg</span>

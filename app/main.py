@@ -1,15 +1,12 @@
 import os
-from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
+from pymongo.errors import PyMongoError
 from app.routes import router
-from app.database import init_indexes, check_connection
-from app.seeder import seed_database
 from app.version import APP_VERSION
-from app.config import PLAN_START_DATE, PLAN_DAY1_DISPLAY
 import logging
 
 logging.basicConfig(
@@ -18,35 +15,10 @@ logging.basicConfig(
 )
 logger = logging.getLogger("workout_app")
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    # Startup: ensure indexes and seed data if not present
-    logger.info("Initializing 90-Day Workout Application...")
-    conn = check_connection()
-    if conn["status"] == "connected":
-        logger.info("MongoDB Atlas connected successfully.")
-        init_indexes()
-        # Seed if empty or if plan schedule needs resync to PLAN_START_DATE
-        from app.database import get_db
-        db = get_db()
-        profile = db.profile.find_one({"_id": "user_profile"})
-        day1 = db.workout_days.find_one({"day_number": 1})
-        if db.workout_days.count_documents({}) == 0:
-            logger.info("Database empty, running initial seed...")
-            seed_database(force_reset=True)
-        elif not profile or profile.get("start_date") != PLAN_START_DATE or not day1 or day1.get("date_display") != PLAN_DAY1_DISPLAY:
-            logger.info(f"Detected legacy schedule or date mismatch. Reseeding for fresh start on {PLAN_START_DATE}...")
-            seed_database(force_reset=True)
-    else:
-        logger.warning(f"Could not connect to MongoDB Atlas at startup: {conn.get('error')}")
-    yield
-    logger.info("Shutting down 90-Day Workout Application.")
-
 app = FastAPI(
     title="90-Day Fat-Loss & Strength Tracker",
     description="Full-stack tracker for the 90-day transformation plan with MongoDB Atlas backend",
-    version=APP_VERSION,
-    lifespan=lifespan
+    version=APP_VERSION
 )
 
 app.add_middleware(
@@ -92,6 +64,14 @@ async def custom_404_handler(request: Request, exc):
             "detail": f"Route '{request.scope.get('path')}' not found on server",
             "scope_path": request.scope.get("path")
         }
+    )
+
+@app.exception_handler(PyMongoError)
+async def database_error_handler(request: Request, exc):
+    logger.error(f"Database error on {request.scope.get('path')}: {exc}")
+    return JSONResponse(
+        status_code=503,
+        content={"detail": "Service temporarily syncing. Please try again in a few moments."}
     )
 
 # Mount static files

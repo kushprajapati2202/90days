@@ -1,10 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Play, CheckCircle2, ChevronRight, Sparkles, Clock, Sun, Moon, Calendar } from 'lucide-react';
+import React from 'react';
+import { Play, CheckCircle2, ChevronRight, Sun, Moon, Calendar } from 'lucide-react';
 import { TbBarbell } from 'react-icons/tb';
 import { FaFireFlameCurved, FaWeightScale } from 'react-icons/fa6';
-import { calculateDayCalories } from '../utils/calories';
+import { getDayCalories } from '../utils/workout';
 import { calculateWorkoutVolume } from '../utils/progressiveOverload';
-import { formatTimeOfDay, getAutoTimeOfDay } from '../utils/timeFormat';
+import { formatTimeOfDay, getAutoTimeOfDay, getIndianTodayIsoDate } from '../utils/timeFormat';
+import plan, { getGuide, getPhase } from '../utils/plan';
+import DailyTargets from './DailyTargets';
+import NumberField from './NumberField';
 import InteractiveWorkoutSection from './InteractiveWorkoutSection';
 
 export default function TodayTab({
@@ -12,39 +15,13 @@ export default function TodayTab({
   allDays = [],
   stats,
   weightHistory = [],
-  onOpenWorkoutModal,
   onOpenWeightModal,
-  onQuickLogWeight,
+  onOpenDiet,
   onSelectDay,
-  onDayUpdated,
+  onUpdateDay,
   onLaunchRestTimer,
   onOpenExerciseGuide,
 }) {
-  // Extract weight specifically recorded for this active day (or empty if future/unlogged)
-  const getSelectedDayWeight = () => {
-    if (!todayDay) return '';
-    const log = (weightHistory || []).find(
-      (w) => w.day_number === todayDay.day_number || (w.date_display && todayDay.date_display && w.date_display.trim() === todayDay.date_display.trim())
-    );
-    if (log && log.weight_kg !== undefined && log.weight_kg !== null) return String(log.weight_kg);
-    if (todayDay.actual_weight_kg !== undefined && todayDay.actual_weight_kg !== null) return String(todayDay.actual_weight_kg);
-    return '';
-  };
-
-  const [quickWeight, setQuickWeight] = useState(() => getSelectedDayWeight());
-  const [weightSaveStatus, setWeightSaveStatus] = useState('idle'); // 'idle', 'saving', 'saved', 'error'
-  const weightDebounceRef = useRef(null);
-
-  // Sync weigh-in value whenever selected day switches or weight logs update
-  useEffect(() => {
-    setQuickWeight(getSelectedDayWeight());
-  }, [todayDay?.day_number, todayDay?.actual_weight_kg, weightHistory]);
-
-  const dayLog = (weightHistory || []).find(
-    (w) => w.day_number === todayDay?.day_number || (w.date_display && todayDay?.date_display && w.date_display.trim() === todayDay.date_display.trim())
-  );
-  const activeTimeOfDay = dayLog?.time_of_day || getAutoTimeOfDay();
-
   if (!todayDay) {
     return (
       <div className="py-12 text-center">
@@ -54,108 +31,43 @@ export default function TodayTab({
     );
   }
 
-  const userWeight = stats?.weight_stats?.current_weight_kg || 91.5;
-  const cal = calculateDayCalories(todayDay, userWeight);
+  const userWeight = stats?.weight_stats?.current_weight_kg || plan.profile.start_weight_kg;
+  const cal = getDayCalories(todayDay, userWeight);
   const volume = calculateWorkoutVolume(todayDay);
-  const pct = todayDay.completion_percentage !== undefined ? todayDay.completion_percentage : (todayDay.completed ? 100 : 0);
-  const isCompleted = !!todayDay.completed && pct >= 100;
-  const isDeload = !!todayDay.is_deload;
+  const pct = todayDay.completion_percentage || 0;
+  const isCompleted = !!todayDay.completed;
   const isStarted = !!todayDay.started_at;
+  const lifts = todayDay.parsed_exercises || [];
 
-  // Primary muscle extraction
-  let primaryMuscles = [];
-  if (todayDay.parsed_exercises) {
-    todayDay.parsed_exercises.forEach((ex) => {
-      if (ex.media?.primary_muscles) primaryMuscles.push(...ex.media.primary_muscles);
-    });
-  }
-  primaryMuscles = [...new Set(primaryMuscles)].slice(0, 4);
+  const primaryMuscles = [...new Set(lifts.map((ex) => getGuide(ex.name)?.muscles[0]).filter(Boolean))].slice(0, 5);
 
-  // Week days for Consistency Capsule (Monday to Sunday around today)
-  const currentWeekNum = todayDay.week_number || 1;
-  const weekDays = allDays.filter((d) => d.week_number === currentWeekNum).slice(0, 7);
+  const currentWeekNum = todayDay.week_number;
+  const weekDays = allDays.filter((d) => d.week_number === currentWeekNum);
 
-  // Auto-Save Weight Handler
-  const handleWeightChange = (newVal) => {
-    setQuickWeight(newVal);
-    if (weightDebounceRef.current) clearTimeout(weightDebounceRef.current);
+  const dayLog = weightHistory.find((w) => w.day_number === todayDay.day_number);
+  const activeTimeOfDay = dayLog?.time_of_day || getAutoTimeOfDay();
+  const weightGap = todayDay.actual_weight_kg ? Number((todayDay.actual_weight_kg - todayDay.target_weight_kg).toFixed(2)) : null;
 
-    const num = parseFloat(newVal);
-    if (!num || isNaN(num) || num < 30 || num > 300) {
-      setWeightSaveStatus('idle');
-      return;
-    }
-
-    setWeightSaveStatus('saving');
-    weightDebounceRef.current = setTimeout(async () => {
-      try {
-        if (onQuickLogWeight) {
-          await onQuickLogWeight(num, activeTimeOfDay, todayDay.day_number);
-        }
-        setWeightSaveStatus('saved');
-        setTimeout(() => setWeightSaveStatus('idle'), 2500);
-      } catch (e) {
-        setWeightSaveStatus('error');
-      }
-    }, 700);
-  };
-
-  // Prep window: 24 Dec 2026 to 31 Dec 2026 (Day 1 starts 1 Jan 2027)
-  const isPrepWindow = (() => {
-    try {
-      const now = new Date();
-      const formatter = new Intl.DateTimeFormat('en-GB', {
-        day: 'numeric',
-        month: 'short',
-        timeZone: 'Asia/Kolkata',
-      });
-      const parts = formatter.formatToParts(now);
-      const dayNum = parseInt(parts.find((p) => p.type === 'day')?.value || '0', 10);
-      const monthStr = parts.find((p) => p.type === 'month')?.value?.toLowerCase() || '';
-      return monthStr === 'dec' && dayNum >= 24;
-    } catch {
-      return false;
-    }
-  })();
+  const isBeforePlan = getIndianTodayIsoDate() < plan.start_date;
 
   return (
     <div className="space-y-4 max-w-3xl mx-auto animate-in fade-in duration-300">
-      {/* Fresh Restart Prep & Active Recovery Notice for Dec 24-31 */}
-      {isPrepWindow && (
+      {/* Shown until the plan starts */}
+      {isBeforePlan && (
         <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-volt/15 via-emerald-500/10 to-volt/5 border border-volt/30 shadow-lg">
           <div className="flex items-start space-x-3">
             <div className="w-10 h-10 rounded-2xl bg-volt/20 text-volt flex items-center justify-center shrink-0 border border-volt/30 text-lg">
               🎯
             </div>
             <div className="flex-1 min-w-0">
-              <div className="flex items-center space-x-2">
-                <span className="px-2 py-0.5 rounded text-[10px] font-black bg-volt text-dark-950 uppercase tracking-wider">
-                  Fresh 90-Day Restart
-                </span>
-                <span className="text-xs text-volt font-bold font-mono">
-                  Day 1 Starts Friday, Jan 1!
-                </span>
-              </div>
-              <h3 className="text-sm sm:text-base font-bold text-white font-heading mt-1">
-                Prep & Active Recovery Week (Dec 24 – 31)
-              </h3>
+              <span className="px-2 py-0.5 rounded text-[10px] font-black bg-volt text-dark-950 uppercase tracking-wider">New Plan Ready</span>
+              <h3 className="text-sm sm:text-base font-bold text-white font-heading mt-1">Day 1 starts Friday, 1 January</h3>
               <p className="text-xs text-zinc-300 mt-1 leading-relaxed">
-                Your fresh 90-day transformation officially kicks off on <strong>Friday, Jan 1 with Day 1 Push A</strong>! Use this week to prime your body:
+                {plan.profile.start_weight_kg} kg to {plan.profile.target_weight_kg} kg in 90 days. Get ready: stock your kitchen, pack your gym bag and sleep 7–8 hours.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2.5 text-xs text-zinc-200">
-                <div className="bg-black/40 p-2 rounded-xl border border-white/5 flex items-center space-x-1.5">
-                  <span className="text-volt font-bold">👟 10k+</span>
-                  <span>Daily Steps & Walking</span>
-                </div>
-                <div className="bg-black/40 p-2 rounded-xl border border-white/5 flex items-center space-x-1.5">
-                  <span className="text-cyan-400 font-bold">🥩 Nutrition</span>
-                  <span>Lock In 1.6–2.0 g/kg Protein</span>
-                </div>
-                <div className="bg-black/40 p-2 rounded-xl border border-white/5 flex items-center space-x-1.5">
-                  <span className="text-purple-400 font-bold">🧘 Mobility</span>
-                  <span>Daily Joint Prep & Hydration</span>
-                </div>
-              </div>
+              <button type="button" onClick={onOpenDiet} className="mt-2.5 px-3 py-2 rounded-xl text-xs font-bold bg-black/40 text-volt border border-volt/30">
+                Open grocery checklist
+              </button>
             </div>
           </div>
         </div>
@@ -177,16 +89,14 @@ export default function TodayTab({
               DAY {todayDay.day_number} OF 90
             </span>
             <span className="text-xs text-zinc-400 font-bold">
-              {todayDay.date_display} • Week {todayDay.week_number}
+              {todayDay.weekday.slice(0, 3)}, {todayDay.date_display} • Week {todayDay.week_number}
             </span>
           </div>
 
           <div className="flex items-center space-x-1.5">
-            {isDeload && (
-              <span className="px-2 py-0.5 rounded text-[10px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                ⚡ DELOAD
-              </span>
-            )}
+            <span className="px-2 py-0.5 rounded text-[10px] font-black bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              {getPhase(todayDay).name.split(':')[0]}
+            </span>
             {isCompleted && (
               <span className="flex items-center space-x-1 text-volt text-xs font-black">
                 <CheckCircle2 className="w-4 h-4 fill-volt/20 text-volt" />
@@ -202,7 +112,7 @@ export default function TodayTab({
             {todayDay.day_type}
           </h1>
           <p className="text-xs sm:text-sm text-zinc-300 font-medium line-clamp-2 leading-relaxed">
-            {todayDay.strength_workout || todayDay.cardio || 'Active Recovery Routine'}
+            {todayDay.strength_workout}
           </p>
         </div>
 
@@ -225,11 +135,11 @@ export default function TodayTab({
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">Est. Energy</span>
             <span className="text-sm sm:text-base font-black text-volt font-heading">
-              ~{cal.total_estimated_kcal.toLocaleString()} kcal
+              ~{cal.total.toLocaleString()} kcal
             </span>
-            {cal.total_completed_kcal > 0 && (
+            {cal.done > 0 && (
               <span className="text-[10px] text-emerald-400 font-mono block mt-0.5">
-                🔥 {cal.total_completed_kcal} kcal burned
+                🔥 {cal.done} kcal burned
               </span>
             )}
           </div>
@@ -245,10 +155,10 @@ export default function TodayTab({
           <div>
             <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">Movements</span>
             <span className="text-sm sm:text-base font-black text-white font-heading">
-              {(todayDay.parsed_exercises || []).length} Lifts
+              {todayDay.is_rest_day ? 'Rest Day' : `${lifts.length} Lifts`}
             </span>
             <span className="text-[10px] text-zinc-500 font-mono block mt-0.5">
-              + Warmup & Stretch
+              {todayDay.is_rest_day ? 'Walk & Stretch' : '+ Circuit & Abs'}
             </span>
           </div>
           <div>
@@ -261,7 +171,7 @@ export default function TodayTab({
               {pct}% Done
             </span>
             <span className="text-[10px] text-zinc-500 font-mono block mt-0.5">
-              {isCompleted ? 'Target Reached ✓' : 'In Progress'}
+              {isCompleted ? 'Target Reached ✓' : isStarted ? 'In Progress' : 'Not Started'}
             </span>
           </div>
         </div>
@@ -281,9 +191,6 @@ export default function TodayTab({
           <div className="mb-3 p-2.5 sm:p-3 rounded-2xl bg-dark-900 border border-volt/25 flex items-center justify-between text-xs">
             <div className="flex items-center space-x-2.5">
               <span className="relative flex h-2.5 w-2.5">
-                {!isCompleted && (
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-volt opacity-75" />
-                )}
                 <span className={`relative inline-flex rounded-full h-2.5 w-2.5 ${isCompleted ? 'bg-emerald-400' : 'bg-volt'}`} />
               </span>
               <div>
@@ -326,7 +233,7 @@ export default function TodayTab({
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center space-x-2">
             <span className="text-xs font-bold text-white font-heading">Week {currentWeekNum} Consistency</span>
-            <span className="text-[10px] text-zinc-400">({weekDays.filter((d) => d.completed).length}/7 Done)</span>
+            <span className="text-[10px] text-zinc-400">({weekDays.filter((d) => d.completed).length}/{weekDays.length} Done)</span>
           </div>
           <span className="text-[11px] font-mono text-volt font-bold flex items-center space-x-1">
             {stats?.current_streak ? (
@@ -380,7 +287,7 @@ export default function TodayTab({
 
                 {/* Day focus chip */}
                 <span className="text-[8px] font-mono font-bold truncate max-w-full px-1 text-zinc-400 mt-0.5">
-                  {d.day_type ? d.day_type.split(' ')[0] : 'Rest'}
+                  {d.short}
                 </span>
               </button>
             );
@@ -405,9 +312,7 @@ export default function TodayTab({
                 )}
               </div>
               <p className="text-[11px] text-zinc-400">
-                {quickWeight
-                  ? `Day ${todayDay.day_number} (${todayDay.date_display}) reading`
-                  : `No weigh-in logged for Day ${todayDay.day_number}`}
+                Day {todayDay.day_number} target: <strong className="text-cyan-300 font-mono">{todayDay.target_weight_kg} kg</strong>
               </p>
             </div>
           </div>
@@ -431,29 +336,32 @@ export default function TodayTab({
         {/* Input */}
         <div className="flex items-center justify-between gap-3 pt-1 border-t border-white/[0.04]">
           <div className="relative w-36">
-            <input
-              type="number"
+            <NumberField
+              key={todayDay.day_number}
+              value={todayDay.actual_weight_kg}
+              onCommit={(v) => onUpdateDay(todayDay.day_number, (d) => { d.actual_weight_kg = v; })}
+              min={30}
+              max={300}
               step="0.05"
-              value={quickWeight === 0 || quickWeight === '0' ? '' : quickWeight}
-              onChange={(e) => handleWeightChange(e.target.value)}
-              onFocus={(e) => {
-                if (e.target.value === '0' || e.target.value === '0.0') {
-                  setQuickWeight('');
-                } else {
-                  e.target.select();
-                }
-              }}
               placeholder="--.-"
+              aria-label="Body weight"
               className="w-full bg-dark-900 border border-white/10 rounded-xl pl-3 pr-8 py-2 text-xs font-mono font-bold text-white focus:outline-none focus:border-volt"
             />
             <span className="absolute right-2.5 top-2 text-[10px] text-zinc-500 font-bold">kg</span>
           </div>
 
           <div className="flex items-center space-x-2">
+            {weightGap !== null && (
+              <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${
+                weightGap <= 0 ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+              }`}>
+                {weightGap === 0 ? 'On target' : `${Math.abs(weightGap)} kg ${weightGap < 0 ? 'ahead of' : 'above'} target`}
+              </span>
+            )}
             <button
               type="button"
               onClick={onOpenWeightModal}
-              title="Open weight log history"
+              title="Log a weigh-in for another date"
               className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white border border-white/5 transition"
             >
               <Calendar className="w-3.5 h-3.5" />
@@ -461,6 +369,8 @@ export default function TodayTab({
           </div>
         </div>
       </div>
+
+      <DailyTargets key={todayDay.day_number} day={todayDay} onUpdateDay={onUpdateDay} onOpenDiet={onOpenDiet} />
 
       {/* 4. EMBEDDED INTERACTIVE WORKOUT LOGGER */}
       <div id="interactive-logger" className="space-y-3 pt-2">
@@ -472,18 +382,18 @@ export default function TodayTab({
             </h3>
           </div>
           <span className="text-[10px] font-mono text-zinc-400">
-            {(todayDay.parsed_exercises || []).length} Movements • Live Tracker
+            Saves automatically
           </span>
         </div>
 
         <InteractiveWorkoutSection
+          key={todayDay.day_number}
           day={todayDay}
-          onDayUpdated={onDayUpdated}
+          onUpdateDay={onUpdateDay}
           onLaunchRestTimer={onLaunchRestTimer}
           onOpenExerciseGuide={onOpenExerciseGuide}
           stats={stats}
           allDays={allDays}
-          embedded={true}
         />
       </div>
     </div>

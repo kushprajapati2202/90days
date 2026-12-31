@@ -1,0 +1,258 @@
+{
+  "version": "2027-01-v3",
+  "title": "90-Day Weight Loss Plan",
+  "start_date": "2027-01-01",
+  "total_days": 90,
+  "profile": {
+    "user_name": "Kush Prajapati",
+    "gender": "Male",
+    "age": 25,
+    "height_cm": 178,
+    "start_weight_kg": 92.4,
+    "target_weight_kg": 80.0,
+    "diet": "Pure vegetarian",
+    "structure": "6 gym days (2 hrs) + Sunday rest"
+  },
+  "baseline": { "date": "2026-12-26", "weight_kg": 92.4, "notes": "InBody baseline scan" },
+  "targets": {
+    "kcal": [1800, 1950],
+    "protein_g": [125, 145],
+    "carbs_g": [170, 200],
+    "fat_g": [45, 55],
+    "oil_tsp": [1.5, 2],
+    "water_l": [3.5, 4.0],
+    "steps": [8000, 10000],
+    "sleep_h": [7, 8]
+  },
+  "phases": [
+    { "key": "phase1", "name": "Phase 1: Foundation", "days": [1, 30], "dates": "1 Jan – 30 Jan", "focus": "Form, habit building & steady fat burn", "strength": "8–12 reps, 3s lowering, 60–90s rest", "milestone_kg": 88.4, "strength_rest_sec": 90, "circuit_rest_sec": 45 },
+    { "key": "phase2", "name": "Phase 2: Progressive Overload", "days": [31, 60], "dates": "31 Jan – 1 Mar", "focus": "Strength progression & metabolic conditioning", "strength": "6–10 rep compounds, 10–15 isolations, drop sets", "milestone_kg": 84.2, "strength_rest_sec": 90, "circuit_rest_sec": 30 },
+    { "key": "phase3", "name": "Phase 3: Peak Fat-Loss Push", "days": [61, 90], "dates": "2 Mar – 31 Mar", "focus": "Peak fat loss & muscle retention", "strength": "6–12 reps, supersets, drop sets, 15-min EMOMs", "milestone_kg": 80.0, "strength_rest_sec": 60, "circuit_rest_sec": 20 }
+  ],
+  "weekdays": {
+    "Monday": { "focus": "Upper Push + Core", "short": "Push", "mobility": "push", "circuit": ["Jumping jacks", "High knees", "Skipping"], "abs": ["Half crunch", "Full crunch", "Leg raises", "Flutter kicks", "Plank"] },
+    "Tuesday": { "focus": "Lower Body (Quad & Glute) + Calves", "short": "Quads", "mobility": "lower", "circuit": ["Stepping", "Squats", "Jumping jacks"], "abs": ["Side raises", "Side-by-side with pipe", "Knee touch", "Knee-to-elbow touch", "Plank"] },
+    "Wednesday": { "focus": "Upper Pull + Rear Delts & Biceps", "short": "Pull", "mobility": "pull", "circuit": ["Skipping", "High knees", "Burpees"], "abs": ["Hanging crunch", "Hanging side-by-side", "Knee-to-elbow touch", "Plank"] },
+    "Thursday": { "focus": "Full-Body Conditioning + Core/Mobility", "short": "Full", "mobility": "full", "circuit": ["Jumping jacks", "High knees", "Skipping", "Squats", "Stepping", "Burpees"], "abs": ["Half crunch", "Full crunch", "Knee touch", "Flutter kicks", "Leg raises", "Plank"] },
+    "Friday": { "focus": "Upper Body Hypertrophy (Push/Pull) + Arms", "short": "Arms", "mobility": "push", "circuit": ["Skipping", "Stepping", "Mountain climbers", "Burpees"], "abs": ["Side-by-side with pipe", "Side raises", "Russian twists", "Knee-to-elbow touch", "Hanging side-by-side", "Plank"] },
+    "Saturday": { "focus": "Lower Body (Posterior Chain) + Conditioning", "short": "Hams", "mobility": "lower", "circuit": ["Jumping jacks", "Squats", "High knees", "Skipping"], "abs": ["Hanging crunch", "Leg raises", "Flutter kicks", "Knee touch", "Dead bugs", "Plank"] },
+    "Sunday": { "focus": "Rest & Recovery (No Gym Lifting)", "short": "Rest", "mobility": "rest", "circuit": ["Outdoor walk"], "abs": [] }
+  },
+  "easy_start": { "1": "Monday", "2": "Tuesday" },
+  "doses": {
+    "Jumping jacks": ["4×45 sec", "4×45 sec", "4×45 sec"],
+    "High knees": ["4×30 sec", "4×30 sec", "4×30 sec"],
+    "Skipping": ["4×1 min", "5×1 min", "5×1 min"],
+    "Stepping": ["4×45 sec", "4×45 sec", "4×45 sec"],
+    "Squats": ["4×15–20", "4×15–20", "4×15–20 (squat jumps optional, 1–2 sets)"],
+    "Burpees": ["2×10", "3×10", "3×10"],
+    "Mountain climbers": ["3×30–45 sec", "4×30–45 sec", "4×45 sec"],
+    "Outdoor walk": ["8,000–10,000 steps", "8,000–10,000 steps", "8,000–10,000 steps"],
+    "Half crunch": ["2×15", "3×15", "3×20"],
+    "Full crunch": ["2×12", "3×12", "3×15"],
+    "Leg raises": ["2×10", "3×12", "3×15"],
+    "Flutter kicks": ["2×20 sec", "3×30 sec", "3×40 sec"],
+    "Side raises": ["2×10 each side", "3×12 each side", "3×15 each side"],
+    "Side-by-side with pipe": ["2×20", "3×20", "3×30"],
+    "Knee touch": ["2×15", "3×15", "3×20"],
+    "Knee-to-elbow touch": ["2×10 each side", "3×12 each side", "3×15 each side"],
+    "Hanging crunch": ["2×8", "3×10", "3×12"],
+    "Hanging side-by-side": ["2×6 each side", "3×8 each side", "3×10 each side"],
+    "Russian twists": ["2×20", "3×20", "3×30"],
+    "Dead bugs": ["2×8 each side", "3×10 each side", "3×12 each side"],
+    "Plank": ["2–3×30 sec", "2–3×45 sec", "3×45–60 sec"]
+  },
+  "dose_overrides": {
+    "Thursday": { "Plank": ["3×30 sec", "3×45 sec", "3×45–60 sec"] },
+    "Saturday": { "Plank": ["3×30–45 sec", "3×45 sec", "3×45–60 sec"] }
+  },
+  "strength": {
+    "Monday": [
+      { "summary": "Incline DB press, flat chest press, DB shoulder press, lateral raises, tricep pushdowns + planks (8–12 reps, 3s lowering)", "lifts": [["Incline DB press", "3×8–12", ""], ["Flat chest press", "3×8–12", "Machine or barbell"], ["DB shoulder press", "3×8–12", ""], ["Lateral raises", "3×8–12", ""], ["Tricep pushdowns", "3×8–12", "Cable"], ["Plank", "2×30 sec", ""]] },
+      { "summary": "Incline press, machine chest press, overhead press, cable lateral raises + flyes, overhead tricep extensions + pushdowns (6–10 / 10–15 reps)", "lifts": [["Incline press", "4×6–10", "Barbell or heavy DBs"], ["Machine chest press", "3×6–10", ""], ["Overhead press", "3×6–10", "Seated DB or machine"], ["Cable lateral raises", "3×10–15", ""], ["Cable flyes", "2×10–15", ""], ["Overhead tricep extensions", "2×10–15", ""], ["Tricep pushdowns", "2×10–15", "Drop set on the last set"]] },
+      { "summary": "Incline press + flyes superset, overhead press, lateral raise drop set, tricep pushdown + overhead extension superset (6–12 reps)", "lifts": [["Incline press", "3×6–12", "Superset with flyes"], ["Cable flyes", "3×6–12", "Superset with incline press"], ["Overhead press", "3×6–12", ""], ["Lateral raises", "3×6–12", "Drop set on the last set"], ["Tricep pushdowns", "3×6–12", "Superset with overhead extensions"], ["Overhead tricep extensions", "3×6–12", "Superset with pushdowns"]] }
+    ],
+    "Tuesday": [
+      { "summary": "Leg press or squat, walking lunges, leg extensions, standing calf raises (8–12 reps, 3s lowering)", "lifts": [["Leg press", "4×8–12", "Or goblet / hack squat"], ["Walking lunges", "3×8–12 each leg", "Or split squats"], ["Leg extensions", "3×8–12", ""], ["Standing calf raises", "4×8–12", ""]] },
+      { "summary": "Hack squat, leg press (drop set last set), Bulgarian split squats, leg extensions, seated + standing calf raises (6–10 / 10–15 reps)", "lifts": [["Hack squat", "4×6–10", "Or barbell / front squat"], ["Leg press", "3×6–10", "Drop set on the last set"], ["Bulgarian split squats", "3×6–10 each leg", "Or reverse lunges"], ["Leg extensions", "3×10–15", ""], ["Seated calf raises", "2×10–15", ""], ["Standing calf raises", "2×10–15", ""]] },
+      { "summary": "Squat top set + back-off set, walking lunges, leg extension + calf raise superset (6–12 reps)", "lifts": [["Squat", "2×6–12", "1 top set + 1 back-off set; or hack squat / leg press"], ["Walking lunges", "3×6–12 each leg", ""], ["Leg extensions", "3×6–12", "Superset with calf raises"], ["Standing calf raises", "3×6–12", "Superset with leg extensions"]] }
+    ],
+    "Wednesday": [
+      { "summary": "Lat pulldowns, chest-supported row, single-arm DB row, face pulls, biceps curls + hammer curls (8–12 reps, 3s lowering)", "lifts": [["Lat pulldowns", "3×8–12", ""], ["Chest-supported row", "3×8–12", "Or seated cable row"], ["Single-arm DB row", "3×8–12 each arm", ""], ["Face pulls", "3×8–12", ""], ["Biceps curls", "2×8–12", "EZ-bar or DB"], ["Hammer curls", "2×8–12", ""]] },
+      { "summary": "Pull-ups or wide pulldowns, T-bar row, single-arm row, reverse flyes, incline DB + rope hammer curls (6–10 / 10–15 reps)", "lifts": [["Pull-ups", "4×6–10", "Weighted / assisted, or wide lat pulldowns"], ["T-bar row", "3×6–10", "Or chest-supported row"], ["Single-arm DB row", "3×6–10 each arm", "Cable or DB"], ["Reverse flyes", "3×10–15", ""], ["Incline DB curls", "2×10–15", ""], ["Rope hammer curls", "2×10–15", "Drop set on the last set"]] },
+      { "summary": "Lat pulldown + straight-arm pulldown superset, row, reverse flyes + face pulls, incline + hammer curl superset (6–12 reps)", "lifts": [["Lat pulldowns", "3×6–12", "Or pull-ups; superset with straight-arm pulldowns"], ["Straight-arm pulldowns", "3×6–12", "Superset with pulldowns"], ["Seated cable rows", "3×6–12", "Or any row variation"], ["Reverse flyes", "3×6–12", "Superset with face pulls"], ["Face pulls", "3×6–12", "Superset with reverse flyes"], ["Incline DB curls", "2×6–12", "Superset with hammer curls"], ["Hammer curls", "2×6–12", "Superset with incline curls"]] }
+    ],
+    "Thursday": [
+      { "summary": "3–4 rounds: goblet squats, push-ups, seated cable rows, plank or dead bugs", "lifts": [["Goblet squats", "3×12", "Round 4 if you feel fresh"], ["Push-ups", "3×10–15", "Incline or standard"], ["Seated cable rows", "3×12", ""], ["Plank", "3×30–45 sec", "Or dead bugs"]] },
+      { "summary": "4–5 rounds (40s work / 20s rest): thrusters, KB swings, mountain climbers, hanging leg raises", "lifts": [["DB thrusters", "4×40 sec", "Round 5 if you feel fresh"], ["KB swings", "4×40 sec", "Or cable woodchoppers"], ["Mountain climbers", "4×40 sec", "Or step-ups"], ["Hanging leg raises", "4×40 sec", "Or ab rollouts"]] },
+      { "summary": "15-min EMOM: KB swings, push-ups, row / bike / fast walk, plank", "lifts": [["KB swings", "4×12–15", "Minute 1; or squats"], ["Push-ups", "4×10–12", "Minute 2; or burpee step-backs"], ["Row / bike / fast walk", "4×30–40 sec", "Minute 3"], ["Plank", "3×30–40 sec", "Minute 4; or any core hold"]] }
+    ],
+    "Friday": [
+      { "summary": "Incline DB press, close-grip pulldown, lateral raises, rear delt machine, tricep pushdowns + incline curls (8–12 reps, 3s lowering)", "lifts": [["Incline DB press", "3×8–12", "Or machine press"], ["Close-grip pulldown", "3×8–12", "Or close-grip row"], ["Lateral raises", "3×8–12", ""], ["Rear delt machine", "3×8–12", ""], ["Tricep pushdowns", "3×8–12", ""], ["Incline DB curls", "3×8–12", ""]] },
+      { "summary": "Incline press, heavy row, lateral raises, reverse flyes, tricep pushdown + incline curl superset (6–10 / 10–15 reps)", "lifts": [["Incline press", "4×6–10", ""], ["Heavy row", "4×6–10", "Barbell or cable"], ["Lateral raises", "3×10–15", ""], ["Reverse flyes", "3×10–15", ""], ["Tricep pushdowns", "3×10–15", "Superset with incline curls"], ["Incline DB curls", "3×10–15", "Superset with pushdowns"]] },
+      { "summary": "Incline press + row superset, lateral raises, reverse flyes, arm superset (6–12 reps)", "lifts": [["Incline press", "3×6–12", "Superset with row"], ["Heavy row", "3×6–12", "Superset with incline press"], ["Lateral raises", "3×6–12", ""], ["Reverse flyes", "3×6–12", ""], ["Tricep pushdowns", "3×6–12", "Superset with incline curls"], ["Incline DB curls", "3×6–12", "Superset with pushdowns"]] }
+    ],
+    "Saturday": [
+      { "summary": "Romanian deadlifts, leg curls, hip thrusts, standing calf raises (8–12 reps, 3s lowering)", "lifts": [["Romanian deadlifts", "4×8–12", "Light to moderate"], ["Leg curls", "3×8–12", "Lying or seated"], ["Hip thrusts", "3×8–12", "Or glute bridges"], ["Standing calf raises", "4×8–12", ""]] },
+      { "summary": "Romanian deadlifts, hip thrusts, leg curls, cable pull-throughs, calf raises + farmer's walks (6–10 / 10–15 reps)", "lifts": [["Romanian deadlifts", "4×6–10", "Barbell or DB"], ["Hip thrusts", "3×6–10", "Or heavy glute bridges"], ["Leg curls", "3×10–15", "Seated"], ["Cable pull-throughs", "2×10–15", "Or back extensions"], ["Standing calf raises", "2×10–15", ""], ["Farmer's walks", "4×30–40 sec", "5th carry if you feel fresh"]] },
+      { "summary": "RDL or hip thrust, leg curls, weighted step-ups, calf raises + ab circuit (6–12 reps)", "lifts": [["Romanian deadlifts", "4×6–12", "Or hip thrusts"], ["Leg curls", "3×6–12", "Lying or seated"], ["Weighted step-ups", "3×6–12 each leg", "Or split squats"], ["Standing calf raises", "3×6–12", "Go straight into the ab circuit"]] }
+    ],
+    "Sunday": [
+      { "summary": "Rest day: 8,000–10,000 outdoor steps, 15–20 min full-body stretching and hydration", "lifts": [] },
+      { "summary": "Rest day: 8,000–10,000 outdoor steps, 15–20 min full-body stretching and hydration", "lifts": [] },
+      { "summary": "Rest day: 8,000–10,000 outdoor steps, 15–20 min full-body stretching and hydration", "lifts": [] }
+    ]
+  },
+  "mobility": {
+    "push": {
+      "warmup": [["Easy incline walk", "4 min", "Raise body temperature"], ["Arm circles", "20 sec each way", "Shoulders"], ["Band pull-aparts", "2×15", "Rear delts and rotator cuff"], ["Scapular push-ups", "2×10", "Shoulder blade control"]],
+      "cooldown": [["Doorway chest stretch", "2×30 sec", "Chest and front delts"], ["Overhead triceps stretch", "30 sec each arm", "Triceps and lats"], ["Cross-body shoulder stretch", "30 sec each arm", "Rear delts"], ["Child's pose", "60 sec", "Back and shoulders"]]
+    },
+    "pull": {
+      "warmup": [["Easy rower or cross trainer", "4 min", "Raise body temperature"], ["Cat-cow", "10 slow reps", "Spine mobility"], ["Dead hang", "2×20 sec", "Grip and shoulder opening"], ["Band pull-aparts", "2×15", "Upper back activation"]],
+      "cooldown": [["Rack lat stretch", "30 sec each side", "Lats"], ["Wall biceps stretch", "30 sec each arm", "Biceps and front delts"], ["Cross-arm upper back stretch", "30 sec", "Rhomboids and mid traps"], ["Child's pose", "60 sec", "Back and shoulders"]]
+    },
+    "lower": {
+      "warmup": [["Easy bike or brisk walk", "5 min", "Warm the knees and hips"], ["Leg swings", "12 each leg", "Hips and hamstrings"], ["Hip 90/90 switches", "8 each side", "Hip rotation"], ["Glute bridges", "2×12", "Glute activation"]],
+      "cooldown": [["Standing quad stretch", "30 sec each leg", "Quads"], ["Low lunge hip flexor stretch", "30 sec each side", "Hip flexors"], ["Seated hamstring stretch", "30 sec each leg", "Hamstrings"], ["Wall calf stretch", "30 sec each leg", "Calves"], ["Figure-4 glute stretch", "30 sec each side", "Glutes"]]
+    },
+    "full": {
+      "warmup": [["Brisk walk or easy bike", "4 min", "Raise body temperature"], ["World's greatest stretch", "5 each side", "Hips and upper back"], ["Inchworms", "8 reps", "Hamstrings, core and shoulders"], ["Hip 90/90 switches", "8 each side", "Hip rotation"]],
+      "cooldown": [["Low lunge hip flexor stretch", "30 sec each side", "Hip flexors"], ["Seated hamstring stretch", "30 sec each leg", "Hamstrings"], ["Lying spinal twist", "30 sec each side", "Lower back"], ["Child's pose", "60 sec", "Back and shoulders"]]
+    },
+    "rest": {
+      "warmup": [],
+      "cooldown": [["Cat-cow", "2 min", "Spine mobility"], ["Low lunge hip flexor stretch", "90 sec each side", "Hip flexors"], ["Seated hamstring stretch", "90 sec each leg", "Hamstrings"], ["Butterfly stretch", "2 min", "Inner thighs"], ["Lying spinal twist", "90 sec each side", "Lower back"], ["Child's pose with deep breathing", "3 min", "Back, shoulders and recovery"]]
+    }
+  },
+  "guides": {
+    "Incline DB press": { "muscles": ["Upper chest", "Front delts", "Triceps"], "equipment": "Dumbbells, bench at 30–45°", "cues": ["Pull your shoulder blades back into the pad.", "Lower for 3 seconds until you feel a chest stretch.", "Press up and slightly in without banging the dumbbells."] },
+    "Incline press": { "muscles": ["Upper chest", "Front delts", "Triceps"], "equipment": "Barbell or dumbbells, bench at 30–45°", "cues": ["Feet flat, shoulder blades pinched.", "Lower under control to the upper chest.", "Use a spotter or safety arms on heavy barbell sets."] },
+    "Flat chest press": { "muscles": ["Chest", "Triceps", "Front delts"], "equipment": "Chest press machine or barbell", "cues": ["Set the handles or bar at mid-chest height.", "Keep elbows about 45–60° from your body.", "Lower for 3 seconds; do not bounce."] },
+    "Machine chest press": { "muscles": ["Chest", "Triceps", "Front delts"], "equipment": "Chest press machine", "cues": ["Set the seat so the handles line up with mid-chest.", "Keep your shoulders back against the pad.", "Return slowly without letting the stack touch."] },
+    "DB shoulder press": { "muscles": ["Shoulders", "Triceps"], "equipment": "Dumbbells, upright bench", "cues": ["Ribs down, core tight, no lower-back arch.", "Start at ear height, elbows slightly forward.", "Press up until arms are straight, then lower for 3 seconds."] },
+    "Overhead press": { "muscles": ["Shoulders", "Triceps"], "equipment": "Dumbbells or machine, seated", "cues": ["Brace before every rep.", "Keep forearms vertical.", "Stop the set when your lower back starts to arch."] },
+    "Lateral raises": { "muscles": ["Side delts"], "equipment": "Dumbbells", "cues": ["Lead with your elbows, slight bend in the arm.", "Stop at shoulder height.", "Lower slowly; no swinging."] },
+    "Cable lateral raises": { "muscles": ["Side delts"], "equipment": "Cable, low pulley", "cues": ["Stand side-on, cable crossing in front of you.", "Raise to shoulder height.", "Keep tension at the bottom."] },
+    "Cable flyes": { "muscles": ["Chest"], "equipment": "Cable machine", "cues": ["Soft, fixed bend in the elbows.", "Bring hands together as if hugging a barrel.", "Open only until you feel a chest stretch."] },
+    "Tricep pushdowns": { "muscles": ["Triceps"], "equipment": "Cable with bar or rope", "cues": ["Pin your elbows to your sides.", "Straighten fully and squeeze.", "Let the forearms rise to just above 90°."] },
+    "Overhead tricep extensions": { "muscles": ["Triceps"], "equipment": "Cable rope or dumbbell", "cues": ["Elbows point forward, close to the head.", "Lower to a full stretch behind the head.", "Keep ribs down."] },
+    "Leg press": { "muscles": ["Quads", "Glutes"], "equipment": "Leg press machine", "cues": ["Feet shoulder-width, mid-platform.", "Lower until just before your hips roll off the pad.", "Do not lock your knees hard at the top."] },
+    "Hack squat": { "muscles": ["Quads", "Glutes"], "equipment": "Hack squat machine", "cues": ["Back flat against the pad.", "Knees travel over the toes.", "Drive through the whole foot."] },
+    "Squat": { "muscles": ["Quads", "Glutes", "Core"], "equipment": "Barbell and rack", "cues": ["Big breath and brace before you lower.", "Hips and knees bend together; chest stays up.", "Set the safety pins just below your lowest point."] },
+    "Goblet squats": { "muscles": ["Quads", "Glutes", "Core"], "equipment": "Dumbbell or kettlebell", "cues": ["Hold the weight tight to your chest.", "Sit down between your knees.", "Keep heels flat."] },
+    "Walking lunges": { "muscles": ["Quads", "Glutes"], "equipment": "Bodyweight or dumbbells", "cues": ["Take a long, steady step.", "Lower the back knee to just above the floor.", "Push through the front heel."] },
+    "Bulgarian split squats": { "muscles": ["Quads", "Glutes"], "equipment": "Bench, dumbbells", "cues": ["Rear foot on the bench, front foot well forward.", "Drop straight down.", "Start with your weaker leg."] },
+    "Weighted step-ups": { "muscles": ["Glutes", "Quads"], "equipment": "Knee-height box, dumbbells", "cues": ["Whole foot on the box.", "Drive with the top leg, not the bottom one.", "Lower slowly."] },
+    "Leg extensions": { "muscles": ["Quads"], "equipment": "Leg extension machine", "cues": ["Line your knee up with the machine pivot.", "Squeeze for 1 second at the top.", "Lower slowly."] },
+    "Standing calf raises": { "muscles": ["Calves"], "equipment": "Calf machine or step", "cues": ["Drop the heels for a full stretch.", "Rise as high as you can and pause.", "No bouncing."] },
+    "Seated calf raises": { "muscles": ["Calves"], "equipment": "Seated calf machine", "cues": ["Pad just above the knees.", "Full stretch at the bottom.", "Pause at the top."] },
+    "Lat pulldowns": { "muscles": ["Lats", "Biceps"], "equipment": "Cable pulldown", "cues": ["Pull the shoulders down first, then the elbows.", "Bring the bar to the upper chest.", "Control the way up."] },
+    "Close-grip pulldown": { "muscles": ["Lats", "Biceps"], "equipment": "Cable, V-handle", "cues": ["Chest tall, slight lean back.", "Drive elbows to your ribs.", "Stretch fully at the top."] },
+    "Straight-arm pulldowns": { "muscles": ["Lats"], "equipment": "Cable bar or rope", "cues": ["Hinge slightly at the hips.", "Keep arms nearly straight.", "Sweep the bar to your thighs."] },
+    "Pull-ups": { "muscles": ["Lats", "Upper back", "Biceps"], "equipment": "Pull-up bar, band or assist machine", "cues": ["Start from a full hang.", "Pull elbows down to your ribs.", "Use assistance if you cannot reach 6 clean reps."] },
+    "Chest-supported row": { "muscles": ["Mid back", "Lats", "Rear delts"], "equipment": "Incline bench and dumbbells, or machine", "cues": ["Keep your chest on the pad.", "Pull elbows back and squeeze.", "Lower for 3 seconds."] },
+    "T-bar row": { "muscles": ["Mid back", "Lats"], "equipment": "T-bar row machine", "cues": ["Flat back, hips hinged.", "Pull to the lower chest.", "Do not jerk with the lower back."] },
+    "Single-arm DB row": { "muscles": ["Lats", "Mid back"], "equipment": "Dumbbell and bench, or cable", "cues": ["Hand and knee on the bench, flat back.", "Pull the elbow towards your hip.", "Do not twist the torso."] },
+    "Seated cable rows": { "muscles": ["Mid back", "Lats", "Biceps"], "equipment": "Cable row", "cues": ["Sit tall with soft knees.", "Pull to the navel.", "Let the shoulder blades stretch forward."] },
+    "Heavy row": { "muscles": ["Mid back", "Lats", "Biceps"], "equipment": "Barbell or cable", "cues": ["Hinge and brace; keep the back flat.", "Pull to the lower ribs.", "Drop the weight if you need to swing."] },
+    "Face pulls": { "muscles": ["Rear delts", "Rotator cuff"], "equipment": "Cable rope at face height", "cues": ["Pull towards your forehead.", "Finish with thumbs pointing back.", "Keep it light and strict."] },
+    "Rear delt machine": { "muscles": ["Rear delts"], "equipment": "Reverse pec deck", "cues": ["Chest on the pad, handles at shoulder height.", "Open the arms wide.", "Return slowly."] },
+    "Reverse flyes": { "muscles": ["Rear delts", "Upper back"], "equipment": "Dumbbells or machine", "cues": ["Hinge until your torso is nearly flat.", "Raise out to the side, not back.", "Use light weight."] },
+    "Biceps curls": { "muscles": ["Biceps"], "equipment": "EZ-bar or dumbbells", "cues": ["Elbows stay by your sides.", "Curl without leaning back.", "Lower for 3 seconds."] },
+    "Incline DB curls": { "muscles": ["Biceps"], "equipment": "Dumbbells, bench at 45–60°", "cues": ["Let the arms hang behind your body.", "Keep the upper arm still.", "Full stretch at the bottom."] },
+    "Hammer curls": { "muscles": ["Biceps", "Forearms"], "equipment": "Dumbbells", "cues": ["Palms face each other.", "Elbows stay still.", "Lower slowly."] },
+    "Rope hammer curls": { "muscles": ["Biceps", "Forearms"], "equipment": "Cable rope, low pulley", "cues": ["Keep a neutral grip.", "Elbows pinned.", "Split the rope at the top."] },
+    "Romanian deadlifts": { "muscles": ["Hamstrings", "Glutes", "Lower back"], "equipment": "Barbell or dumbbells", "cues": ["Push your hips back with soft knees.", "Keep the bar close to your legs.", "Stop when the hamstrings are tight, before the back rounds."] },
+    "Leg curls": { "muscles": ["Hamstrings"], "equipment": "Lying or seated leg curl", "cues": ["Line your knee up with the pivot.", "Keep hips down on the pad.", "Lower for 3 seconds."] },
+    "Hip thrusts": { "muscles": ["Glutes", "Hamstrings"], "equipment": "Bench and barbell, or machine", "cues": ["Upper back on the bench, chin tucked.", "Shins vertical at the top.", "Squeeze the glutes; do not arch the back."] },
+    "Cable pull-throughs": { "muscles": ["Glutes", "Hamstrings"], "equipment": "Cable rope, low pulley", "cues": ["Face away from the stack.", "Hinge back, then snap the hips forward.", "Arms only hold the rope."] },
+    "Farmer's walks": { "muscles": ["Grip", "Core", "Traps"], "equipment": "Heavy dumbbells or kettlebells", "cues": ["Stand tall, shoulders back.", "Take short, quick steps.", "Do not lean to one side."] },
+    "Push-ups": { "muscles": ["Chest", "Triceps", "Core"], "equipment": "Floor or bench", "cues": ["Straight line from head to heels.", "Elbows about 45° from the body.", "Raise your hands on a bench to make it easier."] },
+    "DB thrusters": { "muscles": ["Quads", "Glutes", "Shoulders"], "equipment": "Dumbbells", "cues": ["Squat with the dumbbells at your shoulders.", "Use the leg drive to press overhead.", "Pick a weight you can move for 40 seconds."] },
+    "KB swings": { "muscles": ["Glutes", "Hamstrings", "Core"], "equipment": "Kettlebell", "cues": ["Hinge, do not squat.", "Snap the hips; the arms just guide.", "Stop at chest height."] },
+    "Mountain climbers": { "muscles": ["Core", "Hip flexors", "Shoulders"], "equipment": "Mat", "cues": ["Hands under shoulders.", "Drive knees to the chest one at a time.", "Keep hips level."] },
+    "Hanging leg raises": { "muscles": ["Lower abs", "Hip flexors"], "equipment": "Pull-up bar", "cues": ["Start from a still hang.", "Curl the hips up, not just the legs.", "Bend the knees to make it easier."] },
+    "Row / bike / fast walk": { "muscles": ["Heart and lungs", "Legs"], "equipment": "Rower, bike or treadmill", "cues": ["Go hard but keep good form.", "Finish by 40 seconds so you can reset."] },
+    "Plank": { "muscles": ["Core"], "equipment": "Mat", "cues": ["Elbows under shoulders.", "Squeeze glutes and pull the ribs down.", "Stop when your hips sag."] },
+    "Jumping jacks": { "muscles": ["Heart and lungs", "Calves"], "equipment": "None", "cues": ["Land softly on the balls of your feet.", "Step side to side if your knees hurt."] },
+    "High knees": { "muscles": ["Heart and lungs", "Hip flexors"], "equipment": "None", "cues": ["Knees to hip height.", "Stay tall and pump the arms.", "March if you need low impact."] },
+    "Skipping": { "muscles": ["Heart and lungs", "Calves"], "equipment": "Rope (or no rope)", "cues": ["Small jumps, soft knees.", "Turn the rope from the wrists."] },
+    "Stepping": { "muscles": ["Glutes", "Quads", "Heart and lungs"], "equipment": "Stepper or low box", "cues": ["Whole foot on the step.", "Switch the lead leg every set."] },
+    "Squats": { "muscles": ["Quads", "Glutes"], "equipment": "None", "cues": ["Feet shoulder-width, heels down.", "Knees follow the toes.", "Skip squat jumps if your knees are sore."] },
+    "Burpees": { "muscles": ["Full body", "Heart and lungs"], "equipment": "Mat", "cues": ["Step back instead of jumping to make it easier.", "Keep the core tight in the plank.", "Land softly."] },
+    "Outdoor walk": { "muscles": ["Heart and lungs", "Legs"], "equipment": "Walking shoes", "cues": ["Easy pace where you can still talk.", "Split it into 2 or 3 walks if that is easier."] },
+    "Half crunch": { "muscles": ["Upper abs"], "equipment": "Mat", "cues": ["Lift only the shoulder blades.", "Look at the ceiling; do not pull the neck."] },
+    "Full crunch": { "muscles": ["Abs"], "equipment": "Mat", "cues": ["Curl up one section of the back at a time.", "Lower slowly."] },
+    "Leg raises": { "muscles": ["Lower abs"], "equipment": "Mat", "cues": ["Press the lower back into the floor.", "Lower only as far as your back stays flat."] },
+    "Flutter kicks": { "muscles": ["Lower abs", "Hip flexors"], "equipment": "Mat", "cues": ["Small, quick kicks.", "Raise the legs higher if your back lifts."] },
+    "Side raises": { "muscles": ["Obliques"], "equipment": "Mat", "cues": ["Lie on your side and lift with the waist.", "Pause at the top, lower slowly."] },
+    "Side-by-side with pipe": { "muscles": ["Obliques"], "equipment": "Light pipe or stick", "cues": ["Pipe across the shoulders, feet planted.", "Move from side to side with the waist, not the hips.", "Slow and controlled."] },
+    "Knee touch": { "muscles": ["Upper abs"], "equipment": "Mat", "cues": ["Knees bent, slide your hands up to touch the knees.", "Breathe out as you rise."] },
+    "Knee-to-elbow touch": { "muscles": ["Obliques", "Abs"], "equipment": "Mat", "cues": ["Bring opposite elbow and knee together.", "Turn from the ribs, not the neck."] },
+    "Hanging crunch": { "muscles": ["Lower abs"], "equipment": "Pull-up bar or captain's chair", "cues": ["Pull the knees to the chest.", "Stop any swing before the next rep."] },
+    "Hanging side-by-side": { "muscles": ["Obliques"], "equipment": "Pull-up bar or captain's chair", "cues": ["Lift the knees to one side, then the other.", "Move slowly to avoid swinging."] },
+    "Russian twists": { "muscles": ["Obliques"], "equipment": "Mat, light plate optional", "cues": ["Lean back with a straight spine.", "Turn the chest, not just the hands."] },
+    "Dead bugs": { "muscles": ["Deep core"], "equipment": "Mat", "cues": ["Lower back stays on the floor.", "Lower the opposite arm and leg slowly."] }
+  },
+  "diet": {
+    "meals": [
+      { "key": "preworkout", "name": "Pre-Workout", "time": "6:30 AM", "food": "1 medium banana (100g) + black coffee or green tea + 5 soaked almonds", "kcal": 140, "protein": 2, "carbs": 28, "fat": 3, "tip": "Quick energy before the gym. No sugar in coffee or tea." },
+      { "key": "postworkout", "name": "Post-Workout", "time": "9:00 AM", "food": "1 scoop veg/whey protein in water (30g) + 40g oats (or 2 slices whole wheat toast)", "kcal": 270, "protein": 29, "carbs": 31, "fat": 3, "tip": "Have it within 30–45 minutes after training." },
+      { "key": "breakfast", "name": "Breakfast", "time": "10:00 AM", "food": "2 moong dal chillas (60g dry dal) + 100g low-fat paneer/tofu bhurji + mint chutney", "kcal": 390, "protein": 31, "carbs": 40, "fat": 11, "tip": "Weigh dal dry and paneer raw. Use 0.5 tsp oil on a non-stick pan." },
+      { "key": "lunch", "name": "Lunch", "time": "1:30 PM", "food": "2 whole wheat rotis (or 150g cooked rice) + 1 bowl thick dal/rajma/chana (150g cooked) + 100g hung curd + 1 bowl sabzi (1 tsp oil) + salad", "kcal": 480, "protein": 24, "carbs": 68, "fat": 10, "tip": "Eat the salad first. 1 tsp oil covers sabzi and dal tempering." },
+      { "key": "snack", "name": "Evening Snack", "time": "5:00 PM", "food": "40g dry soya chunks (boiled, sautéed with spices and veggies, 0.5 tsp oil) or 150g Greek yogurt + 20g roasted makhana", "kcal": 220, "protein": 24, "carbs": 20, "fat": 3, "tip": "Weigh soya chunks dry, before boiling and squeezing." },
+      { "key": "dinner", "name": "Dinner", "time": "8:00 PM", "food": "100g grilled/air-fried low-fat paneer or tofu + stir-fried broccoli/bell peppers/spinach (0.5 tsp oil) + 1 small jowar/wheat roti (or veg soup)", "kcal": 380, "protein": 27, "carbs": 28, "fat": 16, "tip": "Finish at least 2 hours before sleep." }
+    ],
+    "swaps": {
+      "Monday": { "breakfast": "Moong dal chilla + paneer", "lunch": "Dal + 2 rotis + curd + salad", "snack": "Soya chunks bhurji", "dinner": "Tofu + stir-fried veggies" },
+      "Tuesday": { "breakfast": "Besan chilla + hung curd", "lunch": "Rajma + 150g rice + salad", "snack": "Sprouted moong chaat + whey", "dinner": "Low-fat paneer tikka + soup" },
+      "Wednesday": { "breakfast": "High-protein oats (with 1 scoop protein)", "lunch": "Chole (less oil) + 1 roti + raita", "snack": "Roasted chana + buttermilk", "dinner": "Soya granules matar + 1 roti" },
+      "Thursday": { "breakfast": "Paneer/tofu scramble + 2 toast", "lunch": "Mix dal + quinoa/rice + sabzi", "snack": "Greek yogurt bowl + chia", "dinner": "Mushroom & tofu stir-fry" },
+      "Friday": { "breakfast": "Poha with peanuts + 1 scoop protein", "lunch": "Kadhi (low-fat curd) + rice + salad", "snack": "Boiled soya chunks chaat", "dinner": "Grilled paneer + sautéed greens" },
+      "Saturday": { "breakfast": "Vegetable upma + hung curd", "lunch": "Dal makhani (light, no butter/cream) + roti", "snack": "Protein smoothie (water/skim milk)", "dinner": "Dal tadka + 1 jowar roti" },
+      "Sunday": { "breakfast": "Stuffed paneer paratha (1 tsp ghee, light)", "lunch": "Veg khichdi + curd + roasted papad", "snack": "Fresh fruit + roasted makhana", "dinner": "Clear veg soup + tofu salad" }
+    },
+    "rules": [
+      { "title": "Oil & ghee control", "text": "Measure with a teaspoon: 1.5–2 tsp a day across all meals. Avoid deep-fried snacks." },
+      { "title": "Hydration & electrolytes", "text": "Drink 3.5–4.0 L of water a day. Add a pinch of salt and lemon to your workout water." },
+      { "title": "Zero liquid calories", "text": "Avoid sweet chai/coffee, juice, cold drinks, namkeen, samosa, farsan and too many dry fruits or nuts." },
+      { "title": "Kitchen scale accuracy", "text": "Weigh paneer, soya chunks, oats, dry dal and oil/ghee on a digital scale." },
+      { "title": "Protein distribution", "text": "Aim for 25–30 g protein in each main meal to protect your 31.1 kg of muscle." }
+    ],
+    "grocery": [
+      { "key": "proteins", "name": "Primary proteins", "items": "Low-fat paneer, firm tofu, soya chunks/granules, whey/plant protein powder" },
+      { "key": "dairy", "name": "Dairy & probiotics", "items": "Greek yogurt or hung curd, low-fat milk/curd, buttermilk" },
+      { "key": "legumes", "name": "Dals & legumes", "items": "Moong dal, masoor/toor dal, rajma, kabuli chana, roasted chana, besan" },
+      { "key": "carbs", "name": "Complex carbs", "items": "Rolled oats, whole wheat atta, jowar/bajra flour, brown/white rice, quinoa, poha" },
+      { "key": "produce", "name": "Produce & pantry", "items": "Broccoli, spinach, bell peppers, cucumber, tomatoes, bananas, almonds, makhana" }
+    ]
+  },
+  "inbody": {
+    "device": "InBody270S",
+    "dates": ["16 Jul 2026", "26 Dec 2026"],
+    "metrics": [
+      { "name": "Weight", "unit": "kg", "values": [90.5, 92.4], "range": "59.2–80.2", "better": "down" },
+      { "name": "Skeletal muscle", "unit": "kg", "values": [31.5, 31.1], "range": "Higher is better", "better": "up" },
+      { "name": "Body fat mass", "unit": "kg", "values": [34.0, 36.3], "range": "8.4–16.7", "better": "down" },
+      { "name": "Body fat", "unit": "%", "values": [37.5, 39.2], "range": "Lower is better", "better": "down" },
+      { "name": "BMI", "unit": "kg/m²", "values": [28.6, 29.2], "range": "18.5–25.0", "better": "down" },
+      { "name": "Visceral fat level", "unit": "", "values": [16, 18], "range": "Below 10", "better": "down" },
+      { "name": "Waist-hip ratio", "unit": "", "values": [1.0, 1.05], "range": "0.80–0.90", "better": "down" },
+      { "name": "Total body water", "unit": "L", "values": [41.3, 40.9], "range": "39.2–47.8", "better": "up" },
+      { "name": "Protein", "unit": "kg", "values": [11.1, 11.0], "range": "10.5–12.9", "better": "up" },
+      { "name": "Mineral", "unit": "kg", "values": [4.08, 4.18], "range": "3.63–4.43", "better": "up" },
+      { "name": "Fat-free mass", "unit": "kg", "values": [56.5, 56.1], "range": "53.3–65.2", "better": "up" },
+      { "name": "BMR", "unit": "kcal", "values": [1591, 1583], "range": "1,897–2,236", "better": "up" },
+      { "name": "Recommended intake", "unit": "kcal", "values": [2588, 2622], "range": "InBody estimate", "better": "" },
+      { "name": "InBody score", "unit": "/100", "values": [54, 51], "range": "Higher is better", "better": "up" },
+      { "name": "Phase angle", "unit": "°", "values": [5.7, 5.2], "range": "50 kHz", "better": "up" },
+      { "name": "Obesity degree", "unit": "%", "values": [130, 133], "range": "90–110", "better": "down" },
+      { "name": "SMI", "unit": "kg/m²", "values": [7.7, 7.5], "range": "Skeletal muscle index", "better": "up" },
+      { "name": "InBody target weight", "unit": "kg", "values": [69.7, 69.7], "range": "90-day goal is 80.0", "better": "" },
+      { "name": "Weight control", "unit": "kg", "values": [-20.8, -22.7], "range": "InBody advice", "better": "" },
+      { "name": "Fat control", "unit": "kg", "values": [-23.5, -25.8], "range": "InBody advice", "better": "" },
+      { "name": "Muscle control", "unit": "kg", "values": [2.7, 3.1], "range": "InBody advice", "better": "" }
+    ]
+  }
+}

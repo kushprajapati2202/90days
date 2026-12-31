@@ -4,6 +4,7 @@ import { FaTrophy, FaFireFlameCurved, FaWeightScale, FaStopwatch, FaBolt } from 
 import confetti from 'canvas-confetti';
 import { formatTimeOfDay, formatDuration } from '../utils/timeFormat';
 import { sounds } from '../utils/sound';
+import plan from '../utils/plan';
 
 export default function CelebrationModal({
   isOpen,
@@ -13,16 +14,15 @@ export default function CelebrationModal({
   caloriesBurned = 0,
   onOpenWeightModal,
 }) {
-  if (!isOpen || !day) return null;
-
   // Escape key listener to close modal
   useEffect(() => {
+    if (!isOpen) return undefined;
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (isOpen) {
@@ -65,8 +65,10 @@ export default function CelebrationModal({
     }
   }, [isOpen]);
 
+  if (!isOpen || !day) return null;
+
   const streak = Math.max(1, (stats?.current_streak || 0) + (day.completed ? 0 : 1));
-  const weight = day.actual_weight_kg || stats?.weight_stats?.current_weight_kg || 91.55;
+  const weight = day.actual_weight_kg || stats?.weight_stats?.current_weight_kg || plan.profile.start_weight_kg;
   const duration = day.actual_duration_min || 45;
   const totalCompletedDays = (stats?.completed_days || 0) + (day.completed ? 0 : 1);
   const progressPct = Math.round((totalCompletedDays / 90) * 100);
@@ -141,7 +143,7 @@ export default function CelebrationModal({
             </div>
             <div className="flex items-baseline space-x-1">
               <span className="text-2xl font-black font-heading text-volt font-mono">
-                {caloriesBurned || 420}
+                {caloriesBurned}
               </span>
               <span className="text-xs font-bold text-zinc-400">kcal</span>
             </div>
@@ -161,7 +163,7 @@ export default function CelebrationModal({
               <span className="text-xs font-bold text-zinc-400">kg</span>
             </div>
             <span className="text-[10px] text-zinc-500 block mt-0.5">
-              Goal: {stats?.weight_stats?.target_weight_kg || 82.0} kg
+              Goal: {stats?.weight_stats?.target_weight_kg || plan.profile.target_weight_kg} kg
             </span>
           </div>
 

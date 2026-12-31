@@ -3,16 +3,20 @@ import { TrendingDown, Target, Plus, CheckCircle2, Trash2 } from 'lucide-react';
 import { FaFireFlameCurved, FaWeightScale } from 'react-icons/fa6';
 import { TbBarbell } from 'react-icons/tb';
 import WeightChart from './WeightChart';
+import InBodyCard from './InBodyCard';
+import plan from '../utils/plan';
 
 export default function ProgressTab({ stats, weightHistory, onOpenWeightModal, onDeleteWeightLog }) {
+  const { start_weight_kg: startWeight, target_weight_kg: targetWeight } = plan.profile;
   const ws = stats?.weight_stats || {
-    start_weight_kg: 92.8,
-    target_weight_kg: 82.0,
-    current_weight_kg: 91.55,
-    total_loss_kg: 1.0,
-    remaining_loss_kg: 9.55,
-    progress_percentage: 9.5,
+    start_weight_kg: startWeight,
+    target_weight_kg: targetWeight,
+    current_weight_kg: startWeight,
+    total_loss_kg: 0,
+    remaining_loss_kg: startWeight - targetWeight,
+    progress_percentage: 0,
   };
+  const recentLogs = [...(weightHistory || [])].reverse().slice(0, 10);
 
   return (
     <div className="space-y-4 max-w-4xl mx-auto animate-in fade-in duration-300">
@@ -94,12 +98,12 @@ export default function ProgressTab({ stats, weightHistory, onOpenWeightModal, o
 
         <div className="p-3.5 rounded-2xl bg-dark-850 border border-white/[0.06]">
           <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
-            Total Loss
+            {ws.total_loss_kg < 0 ? 'Weight Gain' : 'Total Loss'}
           </span>
           <div className="flex items-center space-x-1.5 text-cyan-400">
             <FaWeightScale className="w-5 h-5 text-cyan-400" />
             <span className="text-xl sm:text-2xl font-black font-heading font-mono">
-              -{ws.total_loss_kg || 0}
+              {ws.total_loss_kg > 0 ? `-${ws.total_loss_kg}` : Math.abs(ws.total_loss_kg)}
             </span>
             <span className="text-xs text-zinc-400 font-bold">kg</span>
           </div>
@@ -109,25 +113,22 @@ export default function ProgressTab({ stats, weightHistory, onOpenWeightModal, o
       {/* 3. PREMIUM INTERACTIVE WEIGHT TRAJECTORY CHART */}
       <WeightChart
         weightHistory={weightHistory}
-        startWeight={ws.start_weight_kg || 92.8}
-        targetWeight={ws.target_weight_kg || 82.0}
-        currentWeight={ws.current_weight_kg || 91.55}
+        startWeight={ws.start_weight_kg}
+        targetWeight={ws.target_weight_kg}
+        currentWeight={ws.current_weight_kg}
         onOpenWeightModal={onOpenWeightModal}
       />
 
       {/* 4. PHASE BREAKDOWN CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        {[
-          { key: 'phase1', title: 'Phase 1: Foundation', weeks: 'Weeks 1–4', target: 'Prime neural pathways & hypertrophy' },
-          { key: 'phase2', title: 'Phase 2: Progress', weeks: 'Weeks 5–9', target: 'Progressive overload & fat burning' },
-          { key: 'phase3', title: 'Phase 3: Consolidate', weeks: 'Weeks 10–13', target: 'Peak strength & muscle definition' },
-        ].map((ph) => {
+        {plan.phases.map((ph) => {
           const pData = stats?.phases?.[ph.key] || { completed: 0, total: 30, pct: 0 };
           return (
             <div key={ph.key} className="p-3.5 rounded-2xl bg-dark-850 border border-white/[0.06]">
-              <span className="text-[10px] font-bold text-volt uppercase">{ph.weeks}</span>
-              <h4 className="text-xs font-bold text-white font-heading mt-0.5">{ph.title}</h4>
-              <p className="text-[11px] text-zinc-400 mt-1 mb-2 leading-tight">{ph.target}</p>
+              <span className="text-[10px] font-bold text-volt uppercase">Days {ph.days[0]}–{ph.days[1]} • {ph.dates}</span>
+              <h4 className="text-xs font-bold text-white font-heading mt-0.5">{ph.name}</h4>
+              <p className="text-[11px] text-zinc-400 mt-1 mb-2 leading-tight">{ph.focus}</p>
+              <p className="text-[11px] font-bold text-cyan-400 mb-2">🎯 Reach {ph.milestone_kg} kg</p>
               <div className="flex items-center justify-between text-[10px] font-mono mb-1">
                 <span className="text-zinc-400">Progress</span>
                 <span className="font-bold text-zinc-200">{pData.completed}/{pData.total} ({pData.pct}%)</span>
@@ -140,19 +141,21 @@ export default function ProgressTab({ stats, weightHistory, onOpenWeightModal, o
         })}
       </div>
 
+      <InBodyCard />
+
       {/* 5. WEIGH-IN LOGS TABLE */}
-      {weightHistory && weightHistory.length > 0 && (
+      {recentLogs.length > 0 && (
         <div className="p-4 rounded-2xl bg-dark-850 border border-white/[0.06]">
           <h4 className="text-xs font-bold text-white font-heading mb-3">Recent Weigh-In Records</h4>
           <div className="space-y-1.5 max-h-56 overflow-y-auto">
-            {weightHistory.slice(0, 10).map((log, idx) => (
+            {recentLogs.map((log) => (
               <div
-                key={log._id || idx}
+                key={log.day_number}
                 className="flex items-center justify-between p-2.5 rounded-xl bg-dark-900/60 border border-white/[0.04] text-xs font-mono"
               >
                 <div>
-                  <span className="text-zinc-300 font-semibold">{log.date_display || log.date || 'Today'}</span>
-                  {log.day_number && <span className="text-zinc-500 text-[10px] ml-1.5">(Day {log.day_number})</span>}
+                  <span className="text-zinc-300 font-semibold">{log.date_display}</span>
+                  <span className="text-zinc-500 text-[10px] ml-1.5">{log.day_number > 0 ? `(Day ${log.day_number}, target ${log.target_weight_kg})` : '(Before plan)'}</span>
                   {log.time_of_day && (
                     <span
                       className={`text-[9px] px-1.5 py-0.5 rounded ml-1.5 font-bold uppercase ${
@@ -168,9 +171,9 @@ export default function ProgressTab({ stats, weightHistory, onOpenWeightModal, o
                 </div>
                 <div className="flex items-center space-x-2">
                   <span className="font-bold text-volt">{log.weight_kg} kg</span>
-                  {onDeleteWeightLog && log._id && (
+                  {onDeleteWeightLog && (
                     <button
-                      onClick={() => onDeleteWeightLog(log._id)}
+                      onClick={() => onDeleteWeightLog(log.day_number)}
                       className="text-zinc-500 hover:text-rose-400 p-1"
                       title="Delete record"
                     >

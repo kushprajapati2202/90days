@@ -1,18 +1,19 @@
 import React from 'react';
 import { Calendar, TrendingUp } from 'lucide-react';
 import { TbBarbell } from 'react-icons/tb';
-import { MdFitnessCenter } from 'react-icons/md';
+import { LuSalad } from 'react-icons/lu';
 import { FaFireFlameCurved, FaWeightScale, FaStopwatch } from 'react-icons/fa6';
+import plan from '../utils/plan';
 
 export default function Navbar({ activeTab, setActiveTab, stats, onOpenWeightModal, onToggleTimer, timerRemaining, isTimerRunning }) {
-  const currentWeight = stats?.weight_stats?.current_weight_kg || 91.55;
+  const currentWeight = stats?.weight_stats?.current_weight_kg || plan.profile.start_weight_kg;
   const streak = stats?.current_streak || 0;
 
   const tabs = [
     { id: 'today', label: 'Today', icon: Calendar },
     { id: 'workouts', label: 'Workouts', icon: TbBarbell },
     { id: 'progress', label: 'Progress', icon: TrendingUp },
-    { id: 'vault', label: 'Library', icon: MdFitnessCenter },
+    { id: 'diet', label: 'Diet', icon: LuSalad },
   ];
 
   const formatTimer = (sec) => {
@@ -37,7 +38,7 @@ export default function Navbar({ activeTab, setActiveTab, stats, onOpenWeightMod
             <p className="text-[10px] text-zinc-400 font-semibold tracking-wide hidden min-[360px]:flex items-center space-x-1">
               <span>Kush</span>
               <span>•</span>
-              <span className="text-volt">82.0 kg Goal</span>
+              <span className="text-volt">{plan.profile.target_weight_kg} kg Goal</span>
             </p>
           </div>
         </div>
